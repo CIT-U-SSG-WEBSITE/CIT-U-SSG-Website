@@ -17,7 +17,10 @@
     "@radix-ui/react-separator": "^1.1.7",
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-tabs": "^1.1.12",
+<<<<<<< HEAD
     "@supabase/ssr": "^0.10.3",
+=======
+>>>>>>> c6c93b8c05a0ed55594ae334ea508510a25b934e
     "@supabase/supabase-js": "^2.50.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
