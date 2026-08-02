@@ -17,18 +17,19 @@ function MeetTheAdministration() {
     fetchExecomOfficers().then(setOfficers);
   }, []);
   
+  // check screen sizes
+  const isMobile = useMediaQuery({ maxWidth: 768 });
+  const isTablet = useMediaQuery({ maxWidth: 1280 });
+  
   // set the count of officers to display based on screen size
   let officerCount : number;
-  if (useMediaQuery({ maxWidth: 768 })) {
+  if (isMobile) {
     officerCount = 7;
-  } else if (useMediaQuery({ maxWidth: 1280 })) {
+  } else if (isTablet) {
     officerCount = 6;
   } else {
     officerCount = 5;
   }
-  
-  // check is mobile
-  const isMobile = useMediaQuery({ maxWidth: 768 });
   
   return (
     <section className="w-full max-w-[1320px] flex flex-col gap-10 md:gap-16 px-4 md:px-10 lg:px-16">
