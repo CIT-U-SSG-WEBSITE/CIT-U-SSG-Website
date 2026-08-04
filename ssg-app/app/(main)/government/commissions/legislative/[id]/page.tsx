@@ -39,7 +39,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       
       <div className="flex flex-col gap-5 w-full">
         <div className="flex flex-col w-full gap-1">
-          <h1 className="font-serif text-3xl font-bold">{commission.name}</h1>
+          <div className="flex items-center gap-4">
+            <img src="/logo.png" alt="Logo" className="w-16 h-16 object-contain" />
+            <h1 className="font-serif text-3xl font-bold">{commission.name}</h1>
+          </div>
         </div>
         <p>{commission.full_description}</p>
       </div>
