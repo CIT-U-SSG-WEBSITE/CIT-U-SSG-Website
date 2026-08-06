@@ -10,7 +10,7 @@ function FooterBar() {
       <div className="w-full flex flex-col lg:flex-row gap-16 sm:gap-20 lg:gap-0">
         <div className="w-full flex flex-col sm:flex-row lg:flex-col gap-10">
           <div className="w-full flex flex-col gap-6">
-            <Image width={40} height={40} src="/logo.png" alt="Website logo" className="h-8 w-auto" />
+            <Image width={40} height={40} src="/logo.png" alt="Website logo" className="h-8 w-auto self-start object-contain" style={{ width: "auto" }} />
             <div className="flex flex-col gap-0.5">
               <span className="font-serif">41st Supreme Student Government</span>
               <span className="text-sm">Cebu Institute of Technology - University</span>
