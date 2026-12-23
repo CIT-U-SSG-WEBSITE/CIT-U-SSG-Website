@@ -46,13 +46,13 @@ export default function InitialSplash() {
       timers.push(
         window.setTimeout(() => {
           setPhase("exiting");
-        }, 200)
+        }, 180)
       );
 
       timers.push(
         window.setTimeout(() => {
           setPhase("done");
-        }, 950)
+        }, 900)
       );
     };
 
@@ -96,8 +96,8 @@ export default function InitialSplash() {
       aria-hidden={phase === "exiting"}
       className={
         phase === "exiting"
-          ? "fixed inset-0 z-[100] overflow-hidden pointer-events-none animate-backdrop-reveal will-change-[transform,opacity]"
-          : "fixed inset-0 z-[100] overflow-hidden opacity-100"
+          ? "fixed inset-0 z-[100] overflow-hidden pointer-events-none will-change-[opacity] animate-backdrop-reveal"
+          : "fixed inset-0 z-[100] overflow-hidden will-change-[opacity] opacity-100"
       }
     >
       <LoadingScreen variant="splash" phase={phase} />

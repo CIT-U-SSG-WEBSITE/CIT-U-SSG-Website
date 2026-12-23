@@ -46,90 +46,87 @@ export default function LoadingScreen({
         />
 
         <div className="relative flex flex-col items-center">
-          {/* Outer Zoom Wrapper (isolated from entrance animation) */}
-          <div
-            className={
-              isExiting
-                ? "animate-logo-zoom-forward will-change-[transform,opacity]"
-                : `transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-                    isComplete ? "scale-[1.04]" : "scale-100"
-                  }`
-            }
-          >
-            {/* Inner Entrance Wrapper */}
-            <div className="animate-crest-enter relative flex h-[180px] w-[180px] items-center justify-center">
-              {/* Ambient gold halo */}
-              <div
-                aria-hidden="true"
-                className={`animate-halo-breathe absolute h-44 w-44 rounded-full bg-gold-light/20 blur-2xl transition-opacity duration-300 ${
-                  isComplete ? "opacity-90" : "opacity-55"
-                }`}
+          {/* Centerpiece Frame (decorations stay outside the zoom layer to avoid scaling blur/shadows) */}
+          <div className="animate-crest-enter relative flex h-[180px] w-[180px] items-center justify-center">
+            {/* Ambient gold halo */}
+            <div
+              aria-hidden="true"
+              className={`animate-halo-breathe absolute h-44 w-44 rounded-full bg-gold-light/20 blur-2xl transition-opacity duration-200 ${
+                isExiting
+                  ? "opacity-0"
+                  : isComplete
+                    ? "opacity-90"
+                    : "opacity-55"
+              }`}
+            />
+
+            {/* Outer hairline gold ring / golden burst on exit */}
+            <div
+              aria-hidden="true"
+              className={
+                isExiting
+                  ? "animate-ring-burst absolute inset-1 rounded-full border border-gold-light/55"
+                  : `absolute inset-1 rounded-full border transition-[transform,opacity,border-color] duration-300 ${
+                      isComplete
+                        ? "scale-[1.04] border-gold-light/45 opacity-100"
+                        : "scale-100 border-gold-light/20 opacity-80"
+                    }`
+              }
+            />
+
+            {/* Determinate 0% -> 100% Gold Progress Ring */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 180 180"
+              className={`absolute inset-0 h-full w-full -rotate-90 transition-opacity duration-[180ms] ${
+                isExiting ? "opacity-0" : "opacity-100"
+              }`}
+            >
+              <defs>
+                <linearGradient
+                  id="ssg-splash-gold-gradient"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="#c9a45c" />
+                  <stop offset="50%" stopColor="#f0d799" />
+                  <stop offset="100%" stopColor="#b68d40" />
+                </linearGradient>
+              </defs>
+              <circle
+                cx="90"
+                cy="90"
+                r="84"
+                fill="none"
+                stroke="rgba(232, 206, 146, 0.18)"
+                strokeWidth="2.5"
               />
-
-              {/* Outer hairline gold ring / golden burst on exit */}
-              <div
-                aria-hidden="true"
-                className={
-                  isExiting
-                    ? "animate-ring-burst absolute inset-1 rounded-full border border-gold-light/55"
-                    : `absolute inset-1 rounded-full border transition-[transform,opacity,border-color] duration-300 ${
-                        isComplete
-                          ? "scale-[1.04] border-gold-light/45 opacity-100"
-                          : "scale-100 border-gold-light/20 opacity-80"
-                      }`
-                }
+              <circle
+                cx="90"
+                cy="90"
+                r="84"
+                fill="none"
+                stroke="url(#ssg-splash-gold-gradient)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeDasharray="528"
+                className="animate-ring-fill"
               />
+            </svg>
 
-              {/* Determinate 0% -> 100% Gold Progress Ring */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 180 180"
-                className={`absolute inset-0 h-full w-full -rotate-90 transition-opacity duration-[180ms] ${
-                  isExiting ? "opacity-0" : "opacity-100"
-                }`}
-              >
-                <defs>
-                  <linearGradient
-                    id="ssg-splash-gold-gradient"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stopColor="#c9a45c" />
-                    <stop offset="50%" stopColor="#f0d799" />
-                    <stop offset="100%" stopColor="#b68d40" />
-                  </linearGradient>
-                </defs>
-                <circle
-                  cx="90"
-                  cy="90"
-                  r="84"
-                  fill="none"
-                  stroke="rgba(232, 206, 146, 0.18)"
-                  strokeWidth="2.5"
-                />
-                <circle
-                  cx="90"
-                  cy="90"
-                  r="84"
-                  fill="none"
-                  stroke="url(#ssg-splash-gold-gradient)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeDasharray="528"
-                  className="animate-ring-fill"
-                />
-              </svg>
-
-              {/* Ivory Crest Medallion */}
-              <div
-                className={`relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border transition-[border-color,box-shadow,background-color] duration-200 md:h-36 md:w-36 ${
-                  isExiting
-                    ? "border-transparent bg-near-white/95 shadow-none"
-                    : "border-gold-light/40 bg-near-white shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]"
-                }`}
-              >
+            {/* Pre-promoted GPU Zoom Layer (only the crisp ivory medallion + logo) */}
+            <div
+              className={
+                isExiting
+                  ? "animate-logo-zoom-forward will-change-[transform,opacity] [backface-visibility:hidden]"
+                  : `will-change-[transform,opacity] [backface-visibility:hidden] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                      isComplete ? "scale-[1.03]" : "scale-100"
+                    }`
+              }
+            >
+              <div className="relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border border-gold-light/40 bg-near-white shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)] md:h-36 md:w-36">
                 <Image
                   src="/logo.png"
                   alt="CIT-U Supreme Student Government Logo"
