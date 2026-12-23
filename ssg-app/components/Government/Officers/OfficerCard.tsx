@@ -9,7 +9,7 @@ type Props = {
 
 function OfficerCard({ officer }: Props) {
   const initials = officer.commission?.initials;
-  const fullName = `${officer.firstname} ${officer.lastname}`;
+  const fullName = [officer.firstname, officer.lastname].filter(Boolean).join(" ").trim();
   const photoSrc = officer.photo ? `/api/images?filename=${encodeURIComponent(officer.photo)}` : null;
 
   return (
@@ -20,7 +20,7 @@ function OfficerCard({ officer }: Props) {
           <div className="flex h-20 w-20 shrink-0 justify-center items-start rounded-3xl bg-maroon_gradient overflow-hidden">
             <img
               src={photoSrc}
-              alt={fullName}
+              alt={fullName || officer.position}
               className="w-full object-cover mt-1/2"
             />
           </div>
@@ -30,12 +30,27 @@ function OfficerCard({ officer }: Props) {
           </div>
         )}
         <div className="flex flex-col">
-          <span className="font-serif text-lg font-medium text-dark-neutral">
-            {fullName}
-          </span>
-          <span className="font-sans text-sm text-dark-neutral opacity-70">
-            {officer.position}{initials ? ` • ${initials}` : ""}
-          </span>
+          {fullName ? (
+            <>
+              <span className="font-serif text-lg font-medium text-dark-neutral">
+                {fullName}
+              </span>
+              <span className="font-sans text-sm text-dark-neutral opacity-70">
+                {officer.position}{initials ? ` • ${initials}` : ""}
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="font-serif text-lg font-medium text-dark-neutral">
+                {officer.position}
+              </span>
+              {initials && (
+                <span className="font-sans text-sm text-dark-neutral opacity-70">
+                  {initials}
+                </span>
+              )}
+            </>
+          )}
         </div>
       </div>
 
@@ -45,7 +60,7 @@ function OfficerCard({ officer }: Props) {
           <div className="flex h-[256px] w-full justify-center items-start rounded-3xl bg-maroon_gradient overflow-hidden">
             <img
               src={photoSrc}
-              alt={fullName}
+              alt={fullName || officer.position}
               className="w-full object-cover mt-1/2"
             />
           </div>
@@ -56,7 +71,7 @@ function OfficerCard({ officer }: Props) {
         )}
         <div className="px-3 flex flex-col gap-1">
           <span className="font-serif font-bold">{officer.position}</span>
-          <span className="text-sm">{fullName}</span>
+          {fullName && <span className="text-sm">{fullName}</span>}
         </div>
       </div>
     </>

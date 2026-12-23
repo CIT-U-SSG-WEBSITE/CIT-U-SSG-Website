@@ -24,7 +24,7 @@ export default function OfficersTable({ officers }: Props) {
     
     return filteredByCommission.filter(officer => {
       const fieldsToMatch = [
-        `${officer.firstname} ${officer.lastname}`,
+        `${officer.firstname ?? ""} ${officer.lastname ?? ""}`.trim(),
         officer.position ?? "",
         officer.commission?.name ?? "",
         officer.commission?.initials ?? "",
