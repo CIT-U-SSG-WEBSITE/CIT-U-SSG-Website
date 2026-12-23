@@ -7,7 +7,7 @@ type SplashPhase = "loading" | "complete" | "exiting" | "done";
 
 /**
  * Ceremonial branded splash overlay shown on initial site visit or full reload.
- * Runs a determinate 0%->100% crest animation, pauses briefly at 100%, then lifts cleanly.
+ * Runs a determinate 0%->100% crest animation, pauses briefly at 100%, then zooms the crest forward to reveal the site.
  */
 export default function InitialSplash() {
   const [phase, setPhase] = useState<SplashPhase>("loading");
@@ -52,7 +52,7 @@ export default function InitialSplash() {
       timers.push(
         window.setTimeout(() => {
           setPhase("done");
-        }, 760)
+        }, 840)
       );
     };
 
@@ -94,11 +94,11 @@ export default function InitialSplash() {
   return (
     <div
       aria-hidden={phase === "exiting"}
-      className={`fixed inset-0 z-[100] will-change-[clip-path,opacity] transition-[clip-path,opacity] duration-[520ms] ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-opacity motion-reduce:duration-200 ${
+      className={
         phase === "exiting"
-          ? "pointer-events-none opacity-0 [clip-path:inset(0_0_100%_0)] motion-reduce:[clip-path:none]"
-          : "opacity-100 [clip-path:inset(0_0_0_0)]"
-      }`}
+          ? "fixed inset-0 z-[100] overflow-hidden pointer-events-none animate-backdrop-reveal will-change-[transform,opacity]"
+          : "fixed inset-0 z-[100] overflow-hidden opacity-100"
+      }
     >
       <LoadingScreen variant="splash" phase={phase} />
     </div>
