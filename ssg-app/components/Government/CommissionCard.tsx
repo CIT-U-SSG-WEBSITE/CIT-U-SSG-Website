@@ -24,7 +24,7 @@ function CommissionCard({ commission }: Props) {
       <div key={commission.name} className="ssg-card-hover flex gap-6 rounded-3xl p-6 justify-between items-start shadow-lg bg-near-white hover:shadow-xl cursor-pointer">
         <div className="flex max-md:flex-col gap-4">
           {commission.photo ? (
-            <img src={`/api/images?filename=${commission.photo}`} alt="" className="rounded-full w-20 h-20"/>
+            <img src={`/api/images?filename=${encodeURIComponent(commission.photo)}`} alt="" className="rounded-full w-20 h-20"/>
           ) : (
             <div className="min-w-20 grow"></div>
           )}

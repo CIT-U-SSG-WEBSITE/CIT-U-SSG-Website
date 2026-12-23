@@ -45,14 +45,19 @@ export async function middleware(request: NextRequest) {
     if (user) {
       loginUrl.searchParams.set("error", "unauthorized");
     }
-    return NextResponse.redirect(loginUrl);
+    const redirectRes = NextResponse.redirect(loginUrl);
+    redirectRes.headers.set("Cache-Control", "private, no-store, max-age=0");
+    return redirectRes;
   }
 
   // Already logged in as authorized admin + trying to access login → redirect to dashboard
   if (isLoginPage && authorized) {
-    return NextResponse.redirect(new URL("/admin", request.url));
+    const redirectRes = NextResponse.redirect(new URL("/admin", request.url));
+    redirectRes.headers.set("Cache-Control", "private, no-store, max-age=0");
+    return redirectRes;
   }
 
+  response.headers.set("Cache-Control", "private, no-store, max-age=0");
   return response;
 }
 

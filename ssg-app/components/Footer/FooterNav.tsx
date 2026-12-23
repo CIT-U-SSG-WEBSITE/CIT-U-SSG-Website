@@ -3,7 +3,6 @@
 import React from 'react';
 import {Accordion, AccordionContent, AccordionItem, AccordionTrigger} from "@/components/ui/Accordion";
 import Link from "next/link";
-import {useMediaQuery} from "react-responsive";
 import {linkGroup} from "@/lib/link_types";
 
 const footerLinks : linkGroup[] = [
@@ -27,11 +26,9 @@ const footerLinks : linkGroup[] = [
 ];
 
 function FooterNav() {
-  const isMobile = useMediaQuery({ maxWidth: 640 });
-
   return (
     <>
-      {isMobile ? (
+      <div className="block sm:hidden w-full">
         <Accordion type="single" collapsible className="w-full">
           {footerLinks.map(linkGroup => (
             <AccordionItem value={linkGroup.title} key={linkGroup.title}>
@@ -48,22 +45,21 @@ function FooterNav() {
             </AccordionItem>
           ))}
         </Accordion>
-      ) : (
-        <div className="w-full flex justify-between pt-3 sm:max-w-[440px] lg:max-w-[360px] xl:max-w-[480px]">
-          {footerLinks.map(linkGroup => (
-            <nav className="flex flex-col gap-4" key={linkGroup.title}>
-                <span className="font-serif text-lg">
-                  {linkGroup.title}
-                </span>
-              {Array.isArray(linkGroup.links) && linkGroup.links.map(link => (
-                <Link key={link.name} href={link.href} className="text-sm">
-                  {link.name}
-                </Link>
-              ))}
-            </nav>
-          ))}
-        </div>
-      )}
+      </div>
+      <div className="hidden sm:flex w-full justify-between pt-3 sm:max-w-[440px] lg:max-w-[360px] xl:max-w-[480px]">
+        {footerLinks.map(linkGroup => (
+          <nav className="flex flex-col gap-4" key={linkGroup.title}>
+            <span className="font-serif text-lg">
+              {linkGroup.title}
+            </span>
+            {Array.isArray(linkGroup.links) && linkGroup.links.map(link => (
+              <Link key={link.name} href={link.href} className="text-sm transition-colors duration-150 hover:text-gold-light">
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+        ))}
+      </div>
     </>
   );
 }

@@ -36,7 +36,7 @@ function SessionAttendanceCard({ sessionAttendee }: Props) {
           {officer.photo ? (
             <div className="flex items-start w-full h-full">
               <img
-                src={`/api/images?filename=${officer.photo}`}
+                src={`/api/images?filename=${encodeURIComponent(officer.photo)}`}
                 alt="officer photo"
                 className="w-full object-cover mt-1/2" />
             </div>
@@ -53,7 +53,7 @@ function SessionAttendanceCard({ sessionAttendee }: Props) {
               {officer.firstname} {officer.lastname}
             </span>
               <span className="font-sans text:sm md:text-base text-dark-neutral opacity-70">
-              {officer.position} • {officer.commission.initials}
+              {officer.position}{officer.commission?.initials ? ` • ${officer.commission.initials}` : ""}
             </span>
           </div>
           <div className={`px-2 py-1 ${colorMap[sessionAttendee.attendance!]} rounded-lg text-xs font-medium w-fit`}>

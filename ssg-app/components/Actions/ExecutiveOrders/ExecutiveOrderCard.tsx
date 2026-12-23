@@ -20,7 +20,7 @@ function ExecutiveOrderCard({ executiveOrder}: Props) {
               {executiveOrder.officer.photo ? (
                 <div className="flex w-15 h-15 rounded-full bg-gold_gradient justify-center items-start overflow-hidden">
                   <img
-                    src={`/api/images?filename=${executiveOrder.officer.photo}`}
+                    src={`/api/images?filename=${encodeURIComponent(executiveOrder.officer.photo)}`}
                     alt="officer photo"
                     className="w-full object-cover mt-1/2" />
                 </div>

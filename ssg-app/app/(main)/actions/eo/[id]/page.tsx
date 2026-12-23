@@ -4,6 +4,8 @@ import {UserIcon} from "lucide-react";
 import {fetchExecutiveOrderById} from "@/backend/controllers/executiveOrderController";
 import {ExecutiveOrderModel} from "@/backend/models/executiveOrderModel";
 
+export const revalidate = 300;
+
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   let executiveOrder: ExecutiveOrderModel | null = null;
@@ -40,7 +42,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                   {executiveOrder.officer.photo ? (
                     <div className="flex w-15 h-15 rounded-full bg-gold_gradient justify-center items-start overflow-hidden">
                       <img
-                        src={`/api/images?filename=${executiveOrder.officer.photo}`}
+                        src={`/api/images?filename=${encodeURIComponent(executiveOrder.officer.photo)}`}
                         alt="officer photo"
                         className="w-full object-cover mt-1/2" />
                     </div>

@@ -50,7 +50,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             </h1>
             <span className="text-lg">{session.date || "42nd Administration"}</span>
           </div>
-          {session.livestream && (
+          {session.livestream && /^https?:\/\//i.test(session.livestream) && (
             <a
               href={session.livestream}
               target="_blank"

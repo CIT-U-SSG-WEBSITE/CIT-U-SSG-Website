@@ -1,17 +1,30 @@
 "use client";
 
-import React from 'react';
+import React, { useSyncExternalStore } from 'react';
 import {AttendanceTypeCount} from "@/backend/models/sessionAttendanceModel";
 import {SessionModelPlus} from "@/backend/models/sessionModel";
 import SessionAttendanceCard from "@/components/Actions/Sessions/id/attendance/SessionAttendanceCard";
-import {useMediaQuery} from "react-responsive";
 
 interface Props {
   session: SessionModelPlus | null;
 }
 
+function subscribeToSmallViewport(callback: () => void) {
+  const mediaQuery = window.matchMedia("(max-width: 540px)");
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getSmallViewportSnapshot() {
+  return window.matchMedia("(max-width: 540px)").matches;
+}
+
 function SessionAttendance({ session }: Props) {
-  const isMobile = useMediaQuery({maxWidth: 540});
+  const isMobile = useSyncExternalStore(
+    subscribeToSmallViewport,
+    getSmallViewportSnapshot,
+    () => false
+  );
   
   const meterMinPercentToShow = isMobile ? 8 : 4; // Minimum percentage to show in the meter
   const labelMinPercentToShow = isMobile ? 14 : 7; // Minimum percentage to show the label

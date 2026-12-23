@@ -38,6 +38,10 @@ const nextConfig: NextConfig = {
           {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=()'
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ejwndwapeungfevejeyl.supabase.co; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://ejwndwapeungfevejeyl.supabase.co; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
           }
         ],
       },
