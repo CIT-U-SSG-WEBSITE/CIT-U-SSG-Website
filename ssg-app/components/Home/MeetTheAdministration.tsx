@@ -25,16 +25,15 @@ function MeetTheAdministration({ officers }: Props) {
         </Link>
       </div>
 
-      <div className="flex md:grid xl:flex gap-3 md:gap-4 lg:gap-6 max-md:flex-col grid-cols-3 xl:flex-row max-md:items-end">
-        {officers.slice(0, 7).map((officer, index) => {
-          const visibilityClass =
-            index === 5 ? "xl:hidden" : index === 6 ? "md:hidden" : "";
-          return (
-            <div key={officer.id || index} className={`w-full ${visibilityClass}`}>
-              <OfficerCard officer={officer} />
-            </div>
-          );
-        })}
+      <div className="flex flex-col md:flex-row md:flex-wrap md:justify-center gap-3 md:gap-4 lg:gap-6">
+        {officers.slice(0, 7).map((officer, index) => (
+          <div
+            key={officer.id || index}
+            className="w-full md:w-[calc((100%-2rem-1px)/3)] lg:w-[calc((100%-3rem-1px)/3)] xl:w-[calc((100%-6rem-1px)/5)]"
+          >
+            <OfficerCard officer={officer} />
+          </div>
+        ))}
       </div>
     </section>
   );
