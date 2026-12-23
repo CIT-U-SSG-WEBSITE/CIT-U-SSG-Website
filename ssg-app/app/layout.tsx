@@ -17,7 +17,7 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SSG | CIT University",
+  title: "CIT-U Supreme Student Government",
   description: "The official website of the CIT-U Supreme Student Government",
 };
 
