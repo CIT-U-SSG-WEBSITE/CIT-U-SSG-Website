@@ -42,11 +42,11 @@ function ResolutionCard({ resolution, showVotes = false }: Props) {
               <div className="flex gap-2">
                 <div className="flex -space-x-1">
                   {resolution.co_authors && resolution.co_authors.slice(0, Math.min(resolution.co_authors.length, 3)).map((coAuthor) => (
-                    <>
+                    <React.Fragment key={coAuthor.id}>
                       {coAuthor.photo ? (
                         <div className="flex w-6 h-6 rounded-full bg-gold_gradient justify-center items-start overflow-hidden border border-light-neutral">
                           <img
-                            src={`/api/images?filename=${coAuthor.photo}`}
+                            src={`/api/images?filename=${encodeURIComponent(coAuthor.photo)}`}
                             alt="officer photo"
                             className="w-full object-cover mt-1/2" />
                         </div>
@@ -55,7 +55,7 @@ function ResolutionCard({ resolution, showVotes = false }: Props) {
                           <UserIcon className="w-20 h-20 text-light-neutral/80" />
                         </div>
                       )}
-                    </>
+                    </React.Fragment>
                   ))}
                 </div>
                 <span className="italic">
@@ -99,11 +99,14 @@ function ResolutionCard({ resolution, showVotes = false }: Props) {
               <span className="text-sm max-md:font-medium">abstain</span>
             </div>
           </div>
-        ) : (
+        ) : resolution.session_id && resolution.session_number && resolution.session_type ? (
           <Link href={`/actions/sessions/${resolution.session_id}`} className={`flex text-xs font-medium w-fit ${resolution.session_type === "EMERGENCY" ? "bg-maroon-light" : "bg-gold"} text-near-white px-3 py-1 rounded-full font-medium`}>
-            {resolution.session_number && resolution.session_type &&
-              `${toOrdinal(resolution.session_number)} ${resolution.session_type.charAt(0) + resolution.session_type.slice(1).toLowerCase()} Session`}
+            {`${toOrdinal(resolution.session_number)} ${resolution.session_type.charAt(0) + resolution.session_type.slice(1).toLowerCase()} Session`}
           </Link>
+        ) : (
+          <span className="flex text-xs font-medium w-fit bg-gold text-near-white px-3 py-1 rounded-full">
+            Series {resolution.series}
+          </span>
         )}
       </div>
     </div>

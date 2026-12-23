@@ -13,7 +13,7 @@ export async function insertResolution(resolution: ResolutionModel) {
   const { error } = await supabase
     .from("resolution")
     .insert({
-      series: resolution.series ?? "2526",
+      series: resolution.series ?? "2627",
       number: resolution.number ?? 0,
       title: resolution.title,
       body: resolution.body,
