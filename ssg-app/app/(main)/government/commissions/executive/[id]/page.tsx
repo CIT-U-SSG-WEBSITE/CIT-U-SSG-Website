@@ -1,10 +1,12 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import {fetchCommissionById} from "@/backend/controllers/commissionController";
-import {fetchOfficersByCommission} from "@/backend/controllers/officerController";
+import {fetchOfficersByCommissionId} from "@/backend/controllers/officerController";
 import MeetTheTeam from "@/components/Government/MeetTheTeam";
 import {CommissionModel} from "@/backend/models/commissionModel";
 import {OfficerModel} from "@/backend/models/officerModel";
+
+export const revalidate = 300;
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -16,7 +18,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     
     if (commission) {
       // Get officers for this commission
-      officers = await fetchOfficersByCommission(commission.initials);
+      officers = await fetchOfficersByCommissionId(commission.id);
     }
   } catch (error) {
     console.error("Error loading commission data:", error);

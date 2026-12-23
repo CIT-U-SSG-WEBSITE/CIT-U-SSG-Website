@@ -1,8 +1,9 @@
 // middleware.ts — protects /admin/* routes
-// Verifies the Supabase session cookie. Redirects to /admin/login if not authenticated.
+// Verifies the Supabase session cookie and admin role. Redirects to /admin/login if unauthorized.
 
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminUser } from "@/lib/admin-auth";
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -36,14 +37,19 @@ export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const isAdminPath = pathname.startsWith("/admin");
   const isLoginPage = pathname === "/admin/login";
+  const authorized = isAdminUser(user);
 
-  // Not logged in + trying to access admin → redirect to login
-  if (isAdminPath && !isLoginPage && !user) {
-    return NextResponse.redirect(new URL("/admin/login", request.url));
+  // Not logged in or not an authorized admin → redirect to login
+  if (isAdminPath && !isLoginPage && !authorized) {
+    const loginUrl = new URL("/admin/login", request.url);
+    if (user) {
+      loginUrl.searchParams.set("error", "unauthorized");
+    }
+    return NextResponse.redirect(loginUrl);
   }
 
-  // Already logged in + trying to access login → redirect to dashboard
-  if (isLoginPage && user) {
+  // Already logged in as authorized admin + trying to access login → redirect to dashboard
+  if (isLoginPage && authorized) {
     return NextResponse.redirect(new URL("/admin", request.url));
   }
 

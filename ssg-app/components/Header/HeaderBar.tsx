@@ -84,14 +84,14 @@ function HeaderBar() {
           </SheetTrigger>
           <SheetContent >
             <div className="flex flex-col py-12 gap-10 px-6 overflow-y-auto scrollbar-thin">
-              {headerLinks.map((linkGroup, index) =>
-                <>
+              {headerLinks.map((linkGroup) => (
+                <React.Fragment key={linkGroup.title}>
                   {Array.isArray(linkGroup.links) ? (
-                    <div key={index} className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-4">
                       <span className="text-lg font-serif flex">{linkGroup.title}</span>
                       <div className="flex flex-col gap-4 text-balance">
-                        {linkGroup.links.map((link, index) => (
-                          <Link key={index} href={link.href} className="text-sm">
+                        {linkGroup.links.map((link) => (
+                          <Link key={link.href} href={link.href} className="text-sm">
                             {link.name}
                           </Link>
                         ))}
@@ -100,8 +100,8 @@ function HeaderBar() {
                   ) : (
                     <Link href={linkGroup.links} className="text-lg font-serif flex">{linkGroup.title}</Link>
                   )}
-                </>
-              )}
+                </React.Fragment>
+              ))}
             </div>
           </SheetContent>
         </Sheet>

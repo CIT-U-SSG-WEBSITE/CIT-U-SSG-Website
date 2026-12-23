@@ -6,14 +6,14 @@ import CommissionsList from "@/components/Government/CommissionsList";
 import {CommissionModel} from "@/backend/models/commissionModel";
 import {OfficerModel} from "@/backend/models/officerModel";
 
+export const revalidate = 300;
+
 async function Page() {
   // Fetch the cabinet-level commissions from the controller
   let commissions: CommissionModel[] = [];
   let executiveCommittee: OfficerModel[] = [];
   
   try {
-    commissions = await fetchCommissionsFiltered("CABINET-LEVEL COMMISSION");
-    
     const order = [
       "President",
       "Vice President",
@@ -23,7 +23,10 @@ async function Page() {
       "Cabinet Secretary",
       "Solicitor General",
     ];
-    executiveCommittee = await fetchOfficersByCommission("EXECOM", order);
+    [commissions, executiveCommittee] = await Promise.all([
+      fetchCommissionsFiltered("CABINET-LEVEL COMMISSION"),
+      fetchOfficersByCommission("EXECOM", order),
+    ]);
   } catch (error) {
     console.error("Error loading executive page data:", error);
     // Continue with empty arrays if database is not available
@@ -35,7 +38,7 @@ async function Page() {
         <div className="flex h-[240px] md:h-[360px] lg:h-[420px] rounded-3xl object-cover w-full justify-center items-start overflow-hidden bg-near-white">
           <img
             src="/banner-executive.png"
-            alt="officer photo"
+            alt="Executive Branch banner"
             loading="lazy"
             className="h-full w-full  object-cover rounded-3xl"
           />

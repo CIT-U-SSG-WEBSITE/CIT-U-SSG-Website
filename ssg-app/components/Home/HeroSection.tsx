@@ -21,8 +21,8 @@ function HeroSection() {
       <div className="flex h-[320px] md:h-[420px] rounded-3xl object-cover w-full justify-center items-start overflow-hidden">
         <img
           src="/banner-ssg.jpg"
-          alt="officer photo"
-          loading="lazy"
+          alt="CIT-U Supreme Student Government banner"
+          fetchPriority="high"
           className=" object-cover rounded-3xl h-full"
         />
       </div>

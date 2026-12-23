@@ -3,6 +3,8 @@ import {fetchAllExecutiveOrders} from "@/backend/controllers/executiveOrderContr
 import SearchBar from "@/components/ui/SearchBar";
 import ExecutiveOrdersTable from "@/components/Actions/ExecutiveOrders/ExecutiveOrdersTable";
 
+export const revalidate = 300;
+
 async function Page() {
   const executiveOrders = await fetchAllExecutiveOrders();
   

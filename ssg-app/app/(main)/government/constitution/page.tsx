@@ -31,8 +31,10 @@ function Page() {
         <article className="flex flex-col gap-4 w-full" key={`article-${index}`} id={`article-${index + 1}`}>
           <h2 className="font-serif text-2xl font-bold">{`Article ${index + 1}: ${article.title}`}</h2>
           {article.sections.map((section, secIndex) => (
-            <p key={secIndex}>
-              <strong>Section {secIndex + 1}.</strong> {section.text}
+            <div key={secIndex}>
+              <p>
+                <strong>Section {secIndex + 1}.</strong> {section.text}
+              </p>
               {section.clauses && (
                 <ol type="a" style={{ listStyleType: "lower-alpha" }} className="ml-8">
                   {section.clauses.map((item, itemIndex) => (
@@ -40,7 +42,7 @@ function Page() {
                   ))}
                 </ol>
               )}
-            </p>
+            </div>
           ))}
         </article>
       ))}

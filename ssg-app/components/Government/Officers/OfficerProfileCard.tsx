@@ -28,7 +28,7 @@ function OfficerProfileCard({ officer }: Props) {
             {officer.firstname} {officer.lastname}
           </span>
         <span className="font-sans text-base text-dark-neutral opacity-70">
-            {officer.position} • {officer.commission.initials}
+            {officer.position}{officer.commission?.initials ? ` • ${officer.commission.initials}` : ""}
           </span>
       </div>
     </div>

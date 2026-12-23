@@ -43,6 +43,7 @@ next-env.d.ts
 # csv
 *.csv
 /data_port/
+!/data_port/constitution.ts
 
 # Ignore manage page.tsx for local development
 app/manage/*

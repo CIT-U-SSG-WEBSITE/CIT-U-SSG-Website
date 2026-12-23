@@ -71,16 +71,18 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               const list = clause[1];
               
               return (
-                <p key={index}>
-                  <p key={index} className="prose prose-lg prose-neutral leading-7">
+                <div key={index}>
+                  <p className="prose prose-lg prose-neutral leading-7">
                     {content.trim()}
                   </p>
-                  <p className="pl-2 gap-2">
-                    {list && list.trim().length > 0 && (list.split("\\i").map((item, index) => (
-                      <p key={index}>{item}</p>
-                    )))}
-                  </p>
-                </p>
+                  {list && list.trim().length > 0 && (
+                    <div className="pl-2 gap-2">
+                      {list.split("\\i").map((item, itemIdx) => (
+                        <p key={itemIdx}>{item}</p>
+                      ))}
+                    </div>
+                  )}
+                </div>
               )
             })}
           </>
@@ -92,16 +94,18 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               const [content, list] = section.split("\\list");
               
               return (
-                <p key={index}>
-                  <p key={index} className="prose prose-lg prose-neutral leading-7">
+                <div key={index}>
+                  <p className="prose prose-lg prose-neutral leading-7">
                     {content.trim()}
                   </p>
-                  <p className="pl-4 gap-1">
-                    {list && list.trim().length > 0 && (list.split("\\i").map((item, index) => (
-                      <p key={index} className="pb-2">{item}</p>
-                    )))}
-                  </p>
-                </p>
+                  {list && list.trim().length > 0 && (
+                    <div className="pl-4 gap-1">
+                      {list.split("\\i").map((item, itemIdx) => (
+                        <p key={itemIdx} className="pb-2">{item}</p>
+                      ))}
+                    </div>
+                  )}
+                </div>
               )
             })}
           </>

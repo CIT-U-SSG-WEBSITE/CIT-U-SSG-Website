@@ -8,189 +8,93 @@ import { CommissionModel } from "@/backend/models/commissionModel";
  * This layer should not contain business logic — just pure data access.
  */
 
-/**
- * Retrieves all officers from the database, including their associated commission details.
- *
- * This function queries the `officers` table using Supabase, selecting officer fields
- * (firstname, lastname, position, commissionId) and joining related commission data
- * via the `commissionId` foreign key. The result is mapped to an array of `OfficerModel`
- * objects, each containing officer information and the corresponding commission object.
- *
- * Throws an error if the database query fails.
- *
- * @returns Promise\<OfficerModel[]\> - Array of officers with commission details
- */
+export const CURRENT_ADMINISTRATION = "42nd";
+
+function mapOfficerRow(officer: any): OfficerModel {
+  return {
+    id: officer.id,
+    firstname: officer.firstname,
+    lastname: officer.lastname,
+    position: officer.position,
+    photo: officer.photo,
+    commission:
+      officer.commission && Array.isArray(officer.commission)
+        ? (officer.commission[0] as CommissionModel)
+        : (officer.commission as CommissionModel),
+  };
+}
+
+const OFFICER_SELECT = `
+  id,
+  firstname,
+  lastname,
+  position,
+  photo,
+  commission_id,
+  commission:commission_id (
+    id,
+    name,
+    initials,
+    photo,
+    type,
+    brief_description,
+    full_description
+  )
+`;
+
 export async function getAllOfficers(): Promise<OfficerModel[]> {
   const { data, error } = await supabase
     .from("officers")
-    .select(`
-    id,
-    firstname,
-    lastname,
-    position,
-    photo,
-    commission_id,
-    commission:commission_id (
-      id,
-      name,
-      initials,
-      photo,
-      type,
-      brief_description,
-      full_description
-    )
-  `);
-  
+    .select(OFFICER_SELECT)
+    .eq("administration", CURRENT_ADMINISTRATION)
+    .order("created_at", { ascending: true });
+
   if (error) throw new Error(error.message);
-  
-  return (data || []).map((officer: any) => ({
-    id: officer.id,
-    firstname: officer.firstname,
-    lastname: officer.lastname,
-    position: officer.position,
-    photo: officer.photo, // optional
-    commission: officer.commission && Array.isArray(officer.commission) 
-      ? (officer.commission[0] as CommissionModel)
-      : (officer.commission as CommissionModel)
-  }));
+
+  return (data || []).map(mapOfficerRow);
 }
 
-/**
- * Retrieves all officers belonging to a specific commission from the database.
- *
- * This function queries the `officers` table using Supabase, filtering by the provided `commissionId`.
- * It selects officer fields (firstname, lastname, position, commissionId) and joins related commission data
- * via the `commissionId` foreign key. The result is mapped to an array of `OfficerModel` objects,
- * each containing officer information and the corresponding commission object.
- *
- * Throws an error if the database query fails.
- *
- * @param commissionId - The ID of the commission to filter officers by
- * @returns Promise<OfficerModel[]> - Array of officers with commission details
- */
 export async function getOfficersByCommission(commissionId: string): Promise<OfficerModel[]> {
   const { data, error } = await supabase
     .from("officers")
-    .select(`
-    id,
-    firstname,
-    lastname,
-    position,
-    photo,
-    commission_id,
-    commission:commission_id (
-      id,
-      name,
-      initials,
-      photo,
-      type,
-      brief_description,
-      full_description
-    )
-  `).eq('commission_id', commissionId);
-  
+    .select(OFFICER_SELECT)
+    .eq("administration", CURRENT_ADMINISTRATION)
+    .eq("commission_id", commissionId)
+    .order("created_at", { ascending: true });
+
   if (error) throw new Error(error.message);
-  
-  return (data || []).map((officer: any) => ({
-    id: officer.id,
-    firstname: officer.firstname,
-    lastname: officer.lastname,
-    position: officer.position,
-    photo: officer.photo, // optional
-    commission: officer.commission && Array.isArray(officer.commission) 
-      ? (officer.commission[0] as CommissionModel)
-      : (officer.commission as CommissionModel)
-  }));
+
+  return (data || []).map(mapOfficerRow);
 }
 
-/**
- * Retrieves officers by their position from the database.
- *
- * This function queries the `officers` table using Supabase, filtering by the provided `position`.
- * It selects officer fields (firstname, lastname, position, commissionId) and joins related commission data
- * via the `commissionId` foreign key. The result is mapped to an array of `OfficerModel` objects,
- * each containing officer information and the corresponding commission object.
- *
- * Throws an error if the database query fails.
- *
- * @param position - The position to filter officers by
- * @returns Promise<OfficerModel[]> - Array of officers with commission details
- */
 export async function getOfficersByPosition(position: string): Promise<OfficerModel[]> {
   const { data, error } = await supabase
     .from("officers")
-    .select(`
-    id,
-    firstname,
-    lastname,
-    position,
-    photo,
-    commission_id,
-    commission:commission_id (
-      id,
-      name,
-      initials,
-      photo,
-      type,
-      brief_description,
-      full_description
-    )
-  `).eq('position', position);
-  
+    .select(OFFICER_SELECT)
+    .eq("administration", CURRENT_ADMINISTRATION)
+    .eq("position", position)
+    .order("created_at", { ascending: true });
+
   if (error) {
-    //console.log(error);
     throw new Error(error.message);
   }
-  
-  return (data || []).map((officer: any) => ({
-    id: officer.id,
-    firstname: officer.firstname,
-    lastname: officer.lastname,
-    position: officer.position,
-    photo: officer.photo, // optional
-    commission: officer.commission && Array.isArray(officer.commission) 
-      ? (officer.commission[0] as CommissionModel)
-      : (officer.commission as CommissionModel)
-  }));
+
+  return (data || []).map(mapOfficerRow);
 }
 
-// get officer by id
+// Get officer by id (unfiltered so historical resolution/EO lookups by ID still work)
 export async function getOfficerById(officerId: string): Promise<OfficerModel | null> {
   const { data, error } = await supabase
     .from("officers")
-    .select(`
-    id,
-    firstname,
-    lastname,
-    position,
-    photo,
-    commission_id,
-    commission:commission_id (
-      id,
-      name,
-      initials,
-      photo,
-      type,
-      brief_description,
-      full_description
-    )
-  `).eq('id', officerId).single();
-  
+    .select(OFFICER_SELECT)
+    .eq("id", officerId)
+    .single();
+
   if (error) {
-    //console.log(error);
-    return null; // Return null if no officer found or error occurs
+    return null;
   }
-  
-  return {
-    id: data.id,
-    firstname: data.firstname,
-    lastname: data.lastname,
-    position: data.position,
-    photo: data.photo, // optional
-    commission: data.commission && Array.isArray(data.commission) 
-      ? (data.commission[0] as CommissionModel)
-      : (data.commission as CommissionModel)
-  };
+
+  return mapOfficerRow(data);
 }
 
 // Get officers by an array of lastnames (case-sensitive match on stored lastname)
@@ -200,35 +104,29 @@ export async function getOfficersByLastnames(lastnames: string[]): Promise<Offic
 
   const { data, error } = await supabase
     .from("officers")
-    .select(`
-      id,
-      firstname,
-      lastname,
-      position,
-      photo,
-      commission_id,
-      commission:commission_id (
-        id,
-        name,
-        initials,
-        photo,
-        type,
-        brief_description,
-        full_description
-      )
-    `)
-    .in("lastname", unique);
+    .select(OFFICER_SELECT)
+    .eq("administration", CURRENT_ADMINISTRATION)
+    .in("lastname", unique)
+    .order("created_at", { ascending: true });
 
   if (error) throw new Error(error.message);
 
-  return (data || []).map((officer: any) => ({
-    id: officer.id,
-    firstname: officer.firstname,
-    lastname: officer.lastname,
-    position: officer.position,
-    photo: officer.photo,
-    commission: officer.commission && Array.isArray(officer.commission) 
-      ? (officer.commission[0] as CommissionModel)
-      : (officer.commission as CommissionModel),
-  }));
+  return (data || []).map(mapOfficerRow);
+}
+
+// Get officers matching any of the provided positions in a single query
+export async function getOfficersByPositions(positions: string[]): Promise<OfficerModel[]> {
+  const unique = Array.from(new Set((positions || []).filter(Boolean)));
+  if (unique.length === 0) return [];
+
+  const { data, error } = await supabase
+    .from("officers")
+    .select(OFFICER_SELECT)
+    .eq("administration", CURRENT_ADMINISTRATION)
+    .in("position", unique)
+    .order("created_at", { ascending: true });
+
+  if (error) throw new Error(error.message);
+
+  return (data || []).map(mapOfficerRow);
 }

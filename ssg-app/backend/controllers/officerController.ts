@@ -1,6 +1,11 @@
-import {getAllOfficers, getOfficersByCommission, getOfficersByPosition, getOfficersByLastnames} from "@/backend/repositories/officerRepo";
-import {getCommissionByInitials} from "@/backend/repositories/commissionRepo";
-import {OfficerModel} from "@/backend/models/officerModel";
+import {
+  getAllOfficers,
+  getOfficersByCommission,
+  getOfficersByPositions,
+  getOfficersByLastnames,
+} from "@/backend/repositories/officerRepo";
+import { getCommissionByInitials } from "@/backend/repositories/commissionRepo";
+import { OfficerModel } from "@/backend/models/officerModel";
 
 /**
  * CONTROLLERS *control* how data is handled after it’s retrieved by the repository.
@@ -8,111 +13,142 @@ import {OfficerModel} from "@/backend/models/officerModel";
  * before it's sent to the UI or another process.
  */
 
+const EXECOM_ORDER = [
+  "President",
+  "Vice President",
+  "Secretary General",
+  "Treasurer General",
+  "Executive Auditor",
+  "Cabinet Secretary",
+  "Solicitor General",
+];
+
+const LEGISLATIVE_LEADERSHIP = [
+  "House Speaker",
+  "Speaker pro Tempore",
+  "Legislative Secretary",
+  "Asst. Legislative Secretary",
+];
+
+const JUDICIARY_ORDER = [
+  "Chief Justice",
+  "Associate Justice",
+  "Puisne Justice",
+];
+
+function rankInOrder(value: string | null | undefined, order: string[]): number {
+  const idx = order.indexOf(value ?? "");
+  return idx === -1 ? Number.MAX_SAFE_INTEGER : idx;
+}
+
 /**
- * Retrieves all officers and sorts them into a specific order based on their commission and position.
- * This function first fetches all officers, then organizes them into an ordered array
- * according to predefined rules:
- * 1. Executive Committee (EXECOM) officers are sorted by a specific order.
- * 2. Legislative officers (Representatives) are sorted alphabetically by position and lastname.
- * 3. Remaining officers are filtered and sorted by position, including Chief Justice, Associate Justices,
- *    Commissioners, and Internal Auditors in that order.
- *
- * @returns A Promise resolving to an array of officers sorted by the specified order
+ * Retrieves all active officers and groups/sorts them by branch and commission hierarchy
+ * while ensuring every active officer is included.
  */
 export async function fetchAllOfficers() {
   const allOfficers = await getAllOfficers();
-  const orderedOfficers : OfficerModel[] = [];
-  
-  const execomOrder = [
-    "President",
-    "Vice President",
-    "Secretary General",
-    "Treasurer General",
-    "Executive Auditor",
-    "Cabinet Secretary",
-    "Solicitor General",
-  ];
-  const execomOfficers = allOfficers
-    .filter(officer => officer.commission.initials === "EXECOM")
-    .sort((a, b) => execomOrder.indexOf(a.position) - execomOrder.indexOf(b.position));
-  orderedOfficers.push(...execomOfficers);
-  
-  const legislativeOfficers = allOfficers
-    .filter(officer => officer.position.includes("Representative"))
-    .sort((a, b) => a.position.localeCompare(b.position) || (a.lastname ?? "").localeCompare(b.lastname ?? ""));
-  orderedOfficers.push(...legislativeOfficers);
-  
-  // filter the officers not yet added to the orderedOfficers array, and sort them by lastname
-  const otherOfficers = allOfficers.filter(officer =>
-    officer.commission.initials !== "EXECOM" && !officer.position.includes("Representative")
+  const seen = new Set<string>();
+  const orderedOfficers: OfficerModel[] = [];
+
+  const pushUnique = (list: OfficerModel[]) => {
+    for (const officer of list) {
+      if (!seen.has(officer.id)) {
+        seen.add(officer.id);
+        orderedOfficers.push(officer);
+      }
+    }
+  };
+
+  // 1. Executive Committee
+  pushUnique(
+    allOfficers
+      .filter((o) => o.commission?.initials === "EXECOM")
+      .sort((a, b) => rankInOrder(a.position, EXECOM_ORDER) - rankInOrder(b.position, EXECOM_ORDER))
   );
-  
-  // the ones not yet added:  Chief Justice, Associate Justices, commissioners, and internal auditors. Add in that order
-  const chiefJustice = otherOfficers.find(officer => officer.position === "Chief Justice");
-  if (chiefJustice) {
-    orderedOfficers.push(chiefJustice);
-  }
-  
-  const associateJustices = otherOfficers.filter(officer => officer.position === "Associate Justice");
-  if (associateJustices.length > 0) {
-    orderedOfficers.push(...associateJustices);
-  }
-  
-  const commissioners = otherOfficers
-    .filter(officer => officer.position === "Commissioner")
-    .sort((a, b) => a.commission.initials.localeCompare(b.commission.initials) || (a.lastname ?? "").localeCompare(b.lastname ?? ""));
-  if (commissioners.length > 0) {
-    orderedOfficers.push(...commissioners);
-  }
-  
-  const internalAuditors = otherOfficers.filter(officer => officer.position.includes("Internal Auditor"));
-  if (internalAuditors.length > 0) {
-    orderedOfficers.push(...internalAuditors);
-  }
-  
+
+  // 2. Legislative Core
+  pushUnique(
+    allOfficers
+      .filter((o) => o.commission?.initials === "LEGISCORE")
+      .sort(
+        (a, b) =>
+          rankInOrder(a.position, LEGISLATIVE_LEADERSHIP) -
+          rankInOrder(b.position, LEGISLATIVE_LEADERSHIP)
+      )
+  );
+
+  // 3. Legislative Committees (grouped alphabetically by committee initials, preserving hierarchy order)
+  pushUnique(
+    allOfficers
+      .filter(
+        (o) =>
+          o.commission?.type === "LEGISLATIVE COMMITTEE" &&
+          o.commission?.initials !== "LEGISCORE"
+      )
+      .sort((a, b) => (a.commission?.initials ?? "").localeCompare(b.commission?.initials ?? ""))
+  );
+
+  // 4. Student Supreme Court
+  pushUnique(
+    allOfficers
+      .filter((o) => o.commission?.type === "SUPREME COURT")
+      .sort(
+        (a, b) =>
+          rankInOrder(a.position, JUDICIARY_ORDER) - rankInOrder(b.position, JUDICIARY_ORDER)
+      )
+  );
+
+  // 5. Cabinet-Level Commissions (grouped alphabetically by commission initials)
+  pushUnique(
+    allOfficers
+      .filter((o) => o.commission?.type === "CABINET-LEVEL COMMISSION")
+      .sort((a, b) => (a.commission?.initials ?? "").localeCompare(b.commission?.initials ?? ""))
+  );
+
+  // 6. Constitutional Commissions (grouped alphabetically by commission initials)
+  pushUnique(
+    allOfficers
+      .filter((o) => o.commission?.type === "CONSTITUTIONAL COMMISSION")
+      .sort((a, b) => (a.commission?.initials ?? "").localeCompare(b.commission?.initials ?? ""))
+  );
+
+  // 7. Safety net: include any remaining active officers
+  pushUnique(allOfficers);
+
   return orderedOfficers;
 }
 
 /**
- * Retrieves and sorts officers belonging to a specific commission by their position order.
- *
- * This function first fetches the commission object using its initials, then retrieves all officers
- * associated with that commission. If an order array is provided, officers are sorted according to
- * the order of their positions as specified in the array. If no order is given, the original order is preserved.
- *
- * @param commissionInitials - The initials of the commission to filter officers by (e.g., "EXECOM")
- * @param order - (Optional) An array specifying the desired order of officer positions
- * @returns A Promise resolving to an array of officers sorted by the given order
+ * Retrieves and sorts officers belonging to a specific commission by its ID.
  */
-export async function fetchOfficersByCommission(commissionInitials: string, order: string[] = []) {
+export async function fetchOfficersByCommissionId(
+  commissionId: string,
+  order: string[] = []
+) {
+  const all = await getOfficersByCommission(commissionId);
+  if (order.length === 0) return all;
+  return all.sort((a, b) => rankInOrder(a.position, order) - rankInOrder(b.position, order));
+}
+
+/**
+ * Retrieves and sorts officers belonging to a specific commission by its initials.
+ */
+export async function fetchOfficersByCommission(
+  commissionInitials: string,
+  order: string[] = []
+) {
   const commission = await getCommissionByInitials(commissionInitials);
   if (!commission) {
     throw new Error(`Commission with initials '${commissionInitials}' not found`);
   }
-  const all = await getOfficersByCommission(commission.id);
-  return all
-    .sort((a, b) => order.indexOf(a.position) - order.indexOf(b.position));
+  return await fetchOfficersByCommissionId(commission.id, order);
 }
 
 /**
  * Retrieves and sorts the Executive Committee (EXECOM) officers in a predefined order.
- *
- * This function calls fetchOfficersByCommission with the commission initials "EXECOM" and a fixed
- * order array for the EXECOM officer positions. It returns the sorted list of EXECOM officers.
- *
- * @returns A Promise resolving to an array of EXECOM officers sorted by their official position order
  */
 export async function fetchExecomOfficers() {
-  const order = [
-    "President",
-    "Vice President",
-    "Secretary General",
-    "Treasurer General",
-    "Executive Auditor",
-    "Cabinet Secretary",
-    "Solicitor General",
-  ];
-  return await fetchOfficersByCommission("EXECOM", order);
+  return await fetchOfficersByCommission("EXECOM", EXECOM_ORDER);
 }
 
 export async function fetchLegislativeOfficers() {
@@ -120,18 +156,16 @@ export async function fetchLegislativeOfficers() {
     "ARCH Representative", "CHE Representative", "CE Representative", "CASE Representative",
     "CCJ Representative", "CMBA Representative", "CNAHS Representative", "CPE Representative",
     "CS Representative", "EE Representative", "ECE Representative", "IE Representative",
-    "IT Representative", "ME Representative", "EM Representative", "House Speaker",
-    "Speaker pro Tempore", "Legislative Secretary", "Asst. Legislative Secretary"
+    "IT Representative", "ME Representative", "EM Representative",
+    ...LEGISLATIVE_LEADERSHIP,
   ];
-  
-  // group and sort the officer.position, then by officer.lastname
-  const representatives = [];
-  for (const position of positions) {
-    const officers = await getOfficersByPosition(position);
-    representatives.push(...officers.sort((a, b) => (a.lastname ?? "").localeCompare(b.lastname ?? "")));
-  }
-  
-  return representatives;
+
+  const officers = await getOfficersByPositions(positions);
+  return officers.sort(
+    (a, b) =>
+      rankInOrder(a.position, positions) - rankInOrder(b.position, positions) ||
+      (a.lastname ?? "").localeCompare(b.lastname ?? "")
+  );
 }
 
 export async function fetchOfficersByLastnames(lastnames: string[]) {

@@ -4,6 +4,8 @@ import {fetchAllResolutions} from "@/backend/controllers/resolutionController";
 import ResolutionTable from "@/components/Actions/Resolutions/ResolutionTable";
 import SearchBar from "@/components/ui/SearchBar";
 
+export const revalidate = 300;
+
 export default async function Page() {
   const resolutions : ResolutionModelPlus[] = await fetchAllResolutions();
   

@@ -1,13 +1,22 @@
 import React from 'react';
 import {fetchOfficersByCommission} from "@/backend/controllers/officerController";
 import MeetTheTeam from "@/components/Government/MeetTheTeam";
+import {OfficerModel} from "@/backend/models/officerModel";
+
+export const revalidate = 300;
 
 async function Page() {
   const order = [
     "Chief Justice",
     "Associate Justice",
+    "Puisne Justice",
   ];
-  const legislativeCore = await fetchOfficersByCommission("SSC", order);
+  let judiciaryOfficers: OfficerModel[] = [];
+  try {
+    judiciaryOfficers = await fetchOfficersByCommission("SSC", order);
+  } catch (error) {
+    console.error("Error loading judiciary page data:", error);
+  }
   
   return (
     <div className="flex flex-col w-full h-fit gap-16">
@@ -15,7 +24,7 @@ async function Page() {
         <div className="flex h-[240px] md:h-[360px] lg:h-[420px] rounded-3xl object-cover w-full justify-center items-start overflow-hidden bg-near-white">
           <img
             src="/banner-judiciary.png"
-            alt="officer photo"
+            alt="Judicial Branch banner"
             loading="lazy"
             className="h-full w-full  object-cover rounded-3xl"
           />
@@ -31,7 +40,7 @@ async function Page() {
       </div>
       
       <MeetTheTeam
-        officers={legislativeCore}
+        officers={judiciaryOfficers}
         title="Student Supreme Court"
         subtitle="Meet the stewards of justice and integrity in student governance."
       />

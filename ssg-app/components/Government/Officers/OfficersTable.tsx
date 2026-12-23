@@ -19,15 +19,15 @@ export default function OfficersTable({ officers }: Props) {
   const getFilteredOfficers = (): OfficerModel[] => {
     const filteredByCommission =
       checkedCommissionIds.length > 0
-        ? officers.filter(officer => checkedCommissionIds.includes(officer.commission.id))
+        ? officers.filter(officer => officer.commission?.id && checkedCommissionIds.includes(officer.commission.id))
         : officers
     
     return filteredByCommission.filter(officer => {
       const fieldsToMatch = [
         `${officer.firstname} ${officer.lastname}`,
-        officer.position,
-        officer.commission.name,
-        officer.commission.initials,
+        officer.position ?? "",
+        officer.commission?.name ?? "",
+        officer.commission?.initials ?? "",
       ].map(s => s.toLowerCase())
       
       return fieldsToMatch.some(field => field.includes(searchTerm))

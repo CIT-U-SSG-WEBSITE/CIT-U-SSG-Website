@@ -7,13 +7,17 @@ import type { CommissionModel } from "@/backend/models/commissionModel"
 import {OfficersFilter} from "@/components/Government/Officers/OfficersFilter";
 
 
+export const revalidate = 300;
+
 export default async function Page() {
   let officers: OfficerModel[] = [];
   let commissions: CommissionModel[] = [];
 
   try {
-    officers = await fetchAllOfficers();
-    commissions = await fetchAllCommissions();
+    [officers, commissions] = await Promise.all([
+      fetchAllOfficers(),
+      fetchAllCommissions(),
+    ]);
   } catch (error) {
     console.error("Error loading officers data:", error);
     // Continue with empty arrays if database is not available

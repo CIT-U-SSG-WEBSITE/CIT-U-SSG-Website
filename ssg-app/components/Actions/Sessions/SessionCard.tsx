@@ -5,7 +5,6 @@ import {SessionModelPlus} from "@/backend/models/sessionModel";
 import {Button} from "@/components/ui/Button";
 import Link from "next/link";
 import React from "react";
-import DOMPurify from 'dompurify';
 import {toOrdinal} from "@/lib/utils/ordinal";
 import Image from "next/image";
 
@@ -19,7 +18,7 @@ export default function SessionCard({session}: Props) {
       {/* Image as background */}
       <div
         className="justify-between w-full md:w-[300px] lg:w-[240px] xl:w-[300px] h-[184px] rounded-xl overflow-hidden flex-shrink-0 bg-cover bg-center"
-        style={ session.photo ? { backgroundImage: `url(/api/images?filename=${session.photo})` } : { backgroundImage: `url('/cover.png')` }}
+        style={ session.photo ? { backgroundImage: `url(/api/images?filename=${encodeURIComponent(session.photo)})` } : { backgroundImage: `url('/cover.png')` }}
         aria-label={`${session.type.toLowerCase()} session ${session.number} thumbnail`}>
         <Link href={`/actions/sessions/${session.id}`} className={`flex flex-col p-4 gap-2 w-full h-full justify-between bg-gradient-to-tr ${session.type === "EMERGENCY" ? "from-maroon via-maroon-light/70" : "from-gold via-gold/70"} to-transparent`}>
           <Image src="/logo.png" alt="SSG logo" className="w-9 h-9 opacity-90 rounded-full select-none" width={40} height={40} />
@@ -42,10 +41,9 @@ export default function SessionCard({session}: Props) {
           <p className="text-sm italic">
             {session.present} present • {session.date}
           </p>
-          <div
-            className="text-dark-neutral mt-2 line-clamp-2 font-sans"
-            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(session.summary || "") }}
-          />
+          <p className="text-dark-neutral mt-2 line-clamp-2 font-sans">
+            {(session.summary || "").replace(/\\n/g, " ")}
+          </p>
         </div>
 
         {/* Learn More */}

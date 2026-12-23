@@ -5,6 +5,8 @@ import SearchBar from "@/components/ui/SearchBar";
 import SessionFilter from "@/components/Actions/Sessions/SessionFilter";
 
 
+export const revalidate = 300;
+
 export default async function Page() {
   const sessions : SessionModelPlus[] = await fetchAllSessionsSorted();
   const sessionTypes: (SessionType | "ALL")[] = [
