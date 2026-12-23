@@ -6,12 +6,14 @@ interface Props {
   officers: OfficerModel[];
   title?: string;
   subtitle?: string;
+  stripCommissionPrefix?: boolean;
 }
 
 export default function MeetTheTeam({
   officers,
   title,
   subtitle,
+  stripCommissionPrefix = false,
 }: Props) {
   return (
     <section className="w-full max-w-[1320px] flex flex-col gap-5">
@@ -24,7 +26,11 @@ export default function MeetTheTeam({
 
       <div className="max-md:flex max-md:flex-col md:grid grid-cols-3 xl:grid-cols-4 gap-3 md:gap-x-4 md:gap-y-6">
         {officers.map((officer, index) => (
-          <OfficerCard key={officer.id || index} officer={officer} />
+          <OfficerCard
+            key={officer.id || index}
+            officer={officer}
+            stripCommissionPrefix={stripCommissionPrefix}
+          />
         ))}
       </div>
     </section>

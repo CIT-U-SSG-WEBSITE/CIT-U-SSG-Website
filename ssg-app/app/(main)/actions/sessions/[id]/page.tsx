@@ -11,6 +11,7 @@ import SessionTabSection from "@/components/Actions/Sessions/id/SessionTabSectio
 import {ResolutionModelPlus} from "@/backend/models/resolutionModel";
 import {fetchResolutionsBySessionId} from "@/backend/controllers/resolutionController";
 import {Button} from "@/components/ui/Button";
+import BackButton from "@/components/ui/BackButton";
 import {ExternalLink} from "lucide-react";
 
 export const revalidate = 300;
@@ -41,7 +42,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   }
   
   return (
-    <div className="flex flex-col w-full h-fit gap-16">
+    <div className="flex flex-col w-full h-fit gap-12">
+      <BackButton fallbackHref="/actions/sessions" label="Back" />
       <div className="flex flex-col gap-5 w-full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between w-full gap-4">
           <div className="flex flex-col gap-1">

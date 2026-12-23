@@ -18,9 +18,10 @@ const footerLinks : linkGroup[] = [
   {
     title: "Actions",
     links: [
-      { name: "Session",    href: "/actions/sessions" },
+      { name: "Session",            href: "/actions/sessions" },
       { name: "Resolutions",        href: "/actions/resolutions" },
       { name: "Executive orders",   href: "/actions/eo" },
+      { name: "Projects",           href: "/actions/projects" },
     ]
   },
 ];

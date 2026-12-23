@@ -5,11 +5,40 @@ import { UserRound as UserIcon } from "lucide-react";
 type Props = {
   officer: OfficerModel;
   isMobile?: boolean;
+  stripCommissionPrefix?: boolean;
 };
 
-function OfficerCard({ officer }: Props) {
+function formatDisplayPosition(
+  position: string,
+  initials?: string | null,
+  strip?: boolean
+): string {
+  if (!strip || !position) return position;
+
+  const prefixes = [initials, initials === "IAU" ? "IA" : null].filter(
+    (p): p is string => Boolean(p)
+  );
+
+  for (const prefix of prefixes) {
+    const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(`^${escaped}\\s+`, "i");
+    if (regex.test(position)) {
+      const stripped = position.replace(regex, "").trim();
+      if (stripped) return stripped;
+    }
+  }
+
+  return position;
+}
+
+function OfficerCard({ officer, stripCommissionPrefix = false }: Props) {
   const initials = officer.commission?.initials;
   const fullName = [officer.firstname, officer.lastname].filter(Boolean).join(" ").trim();
+  const displayPosition = formatDisplayPosition(
+    officer.position,
+    initials,
+    stripCommissionPrefix
+  );
   const photoSrc = officer.photo ? `/api/images?filename=${encodeURIComponent(officer.photo)}` : null;
 
   return (
@@ -20,7 +49,7 @@ function OfficerCard({ officer }: Props) {
           <div className="flex h-20 w-20 shrink-0 justify-center items-start rounded-3xl bg-maroon_gradient overflow-hidden">
             <img
               src={photoSrc}
-              alt={fullName || officer.position}
+              alt={fullName || displayPosition}
               className="w-full object-cover mt-1/2"
             />
           </div>
@@ -36,15 +65,16 @@ function OfficerCard({ officer }: Props) {
                 {fullName}
               </span>
               <span className="font-sans text-sm text-dark-neutral opacity-70">
-                {officer.position}{initials ? ` • ${initials}` : ""}
+                {displayPosition}
+                {!stripCommissionPrefix && initials ? ` • ${initials}` : ""}
               </span>
             </>
           ) : (
             <>
               <span className="font-serif text-lg font-medium text-dark-neutral">
-                {officer.position}
+                {displayPosition}
               </span>
-              {initials && (
+              {!stripCommissionPrefix && initials && (
                 <span className="font-sans text-sm text-dark-neutral opacity-70">
                   {initials}
                 </span>
@@ -60,7 +90,7 @@ function OfficerCard({ officer }: Props) {
           <div className="flex h-[256px] w-full justify-center items-start rounded-3xl bg-maroon_gradient overflow-hidden">
             <img
               src={photoSrc}
-              alt={fullName || officer.position}
+              alt={fullName || displayPosition}
               className="w-full object-cover mt-1/2"
             />
           </div>
@@ -70,7 +100,7 @@ function OfficerCard({ officer }: Props) {
           </div>
         )}
         <div className="px-3 flex flex-col gap-1">
-          <span className="font-serif font-bold">{officer.position}</span>
+          <span className="font-serif font-bold">{displayPosition}</span>
           {fullName && <span className="text-sm">{fullName}</span>}
         </div>
       </div>

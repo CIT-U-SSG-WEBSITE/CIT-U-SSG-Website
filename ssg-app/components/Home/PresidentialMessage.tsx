@@ -12,7 +12,7 @@ function PresidentialMessage() {
           </div>
           <div className="flex flex-col">
             <span className="text-lg font-serif font-bold">Chelcy Kate Kwong</span>
-            <span>SSG President, &apos;2526</span>
+            <span>SSG President, &apos;2627</span>
           </div>
         </div>
         <p className="italic text-center">
@@ -31,7 +31,7 @@ function PresidentialMessage() {
           </p>
           <div className="flex flex-col">
             <span className="text-lg font-serif font-bold">Chelcy Kate Kwong</span>
-            <span>SSG President, &apos;2526</span>
+            <span>SSG President, &apos;2627</span>
           </div>
         </div>
       </section>

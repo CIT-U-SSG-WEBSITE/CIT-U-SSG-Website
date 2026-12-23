@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ResolutionModelPlus } from "@/backend/models/resolutionModel";
 import { fetchResolutionById } from "@/backend/controllers/resolutionController";
 import { UserIcon } from "lucide-react";
+import BackButton from "@/components/ui/BackButton";
 
 export const revalidate = 300;
 
@@ -69,7 +70,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const cleanTitle = resolution.title.split("by Hon. ")[0].trim();
 
   return (
-    <div className="flex flex-col w-full max-w-[840px] h-fit gap-8 md:gap-12 mx-auto">
+    <div className="flex flex-col w-full max-w-[840px] h-fit gap-8 md:gap-10 mx-auto">
+      <BackButton fallbackHref="/actions/resolutions" label="Back" />
       <div className="flex flex-col w-full gap-8 md:gap-12 pb-8 md:pb-12 border-b border-dark-neutral/20">
         <div className="flex flex-col gap-2">
           <span className="text-xs font-medium uppercase tracking-wider text-dark-neutral/60">

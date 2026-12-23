@@ -1,7 +1,6 @@
-import BranchesLoading from "@/components/Government/BranchesLoading";
+import React from "react";
+import LoadingScreen from "@/components/ui/LoadingScreen";
 
 export default function Loading() {
-  return (
-    <BranchesLoading/>
-  );
+  return <LoadingScreen />;
 }

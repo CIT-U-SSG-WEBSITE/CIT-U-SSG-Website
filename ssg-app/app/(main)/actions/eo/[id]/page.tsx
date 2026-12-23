@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import {UserIcon} from "lucide-react";
 import {fetchExecutiveOrderById} from "@/backend/controllers/executiveOrderController";
 import {ExecutiveOrderModel} from "@/backend/models/executiveOrderModel";
+import BackButton from "@/components/ui/BackButton";
 
 export const revalidate = 300;
 
@@ -29,7 +30,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const sectionClauses = sections[2] ? sections[2].split("\\n").map(clause => clause.trim()) : null;
   
   return (
-    <div className="flex flex-col w-full max-w-[840px] h-fit gap-8 md:gap-12 mx-auto">
+    <div className="flex flex-col w-full max-w-[840px] h-fit gap-8 md:gap-10 mx-auto">
+      <BackButton fallbackHref="/actions/eo" label="Back" />
       <div className="flex flex-col w-full gap-8 md:gap-12 pb-8 md:pb-12 border-b border-dark-neutral/20">
         <h1 className="font-serif text-xl md:text-3xl lg:text-4xl leading-8 md:leading-10 lg:leading-14 italic">
           {executiveOrder.title}
