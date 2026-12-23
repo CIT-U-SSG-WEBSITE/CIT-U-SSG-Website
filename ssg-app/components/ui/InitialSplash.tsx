@@ -46,13 +46,13 @@ export default function InitialSplash() {
       timers.push(
         window.setTimeout(() => {
           setPhase("exiting");
-        }, 220)
+        }, 200)
       );
 
       timers.push(
         window.setTimeout(() => {
           setPhase("done");
-        }, 840)
+        }, 950)
       );
     };
 

@@ -50,7 +50,7 @@ export default function LoadingScreen({
           <div
             className={
               isExiting
-                ? "animate-logo-zoom-forward will-change-[transform,opacity,filter]"
+                ? "animate-logo-zoom-forward will-change-[transform,opacity]"
                 : `transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                     isComplete ? "scale-[1.04]" : "scale-100"
                   }`
@@ -84,7 +84,9 @@ export default function LoadingScreen({
               <svg
                 aria-hidden="true"
                 viewBox="0 0 180 180"
-                className="absolute inset-0 h-full w-full -rotate-90"
+                className={`absolute inset-0 h-full w-full -rotate-90 transition-opacity duration-[180ms] ${
+                  isExiting ? "opacity-0" : "opacity-100"
+                }`}
               >
                 <defs>
                   <linearGradient
@@ -121,12 +123,18 @@ export default function LoadingScreen({
               </svg>
 
               {/* Ivory Crest Medallion */}
-              <div className="relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border border-gold-light/40 bg-near-white shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)] md:h-36 md:w-36">
+              <div
+                className={`relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border transition-[border-color,box-shadow,background-color] duration-200 md:h-36 md:w-36 ${
+                  isExiting
+                    ? "border-transparent bg-near-white/95 shadow-none"
+                    : "border-gold-light/40 bg-near-white shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]"
+                }`}
+              >
                 <Image
                   src="/logo.png"
                   alt="CIT-U Supreme Student Government Logo"
-                  width={320}
-                  height={320}
+                  width={512}
+                  height={512}
                   priority
                   className="relative z-10 h-24 w-24 object-contain md:h-28 md:w-28"
                 />
