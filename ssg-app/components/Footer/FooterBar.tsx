@@ -12,24 +12,48 @@ function FooterBar() {
           <div className="w-full flex flex-col gap-6">
             <Image width={40} height={40} src="/logo.png" alt="Website logo" className="h-8 w-auto self-start object-contain" style={{ width: "auto" }} />
             <div className="flex flex-col gap-0.5">
-              <span className="font-serif">41st Supreme Student Government</span>
+              <span className="font-serif">42nd Supreme Student Government</span>
               <span className="text-sm">Cebu Institute of Technology - University</span>
             </div>
             <span className="text-sm">The sole representative and voice of the Technologians</span>
           </div>
-          <div className="flex gap-4 h-5">
-            <Link href="https://www.facebook.com/cituniversity.ssg">
+          <div className="flex gap-4 h-5 items-center">
+            <a
+              href="https://www.facebook.com/cituniversity.ssg"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="CIT-U Supreme Student Government on Facebook"
+              className="ssg-icon-hover inline-flex items-center justify-center"
+            >
               <Image width={20} height={20} src="/facebook_logo.svg" alt="Facebook logo"/>
-            </Link>
-            <Link href="/ssg-app/public">
+            </a>
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="CIT-U Supreme Student Government on Instagram"
+              className="ssg-icon-hover inline-flex items-center justify-center"
+            >
               <Image width={20} height={20} src="/instagram_logo.svg" alt="Instagram logo"/>
-            </Link>
-            <Link href="/ssg-app/public">
+            </a>
+            <a
+              href="https://x.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="CIT-U Supreme Student Government on X"
+              className="ssg-icon-hover inline-flex items-center justify-center"
+            >
               <Image width={19} height={20} src="/x_logo.svg" alt="X logo" style={{ height: "auto" }}/>
-            </Link>
-            <Link href="/ssg-app/public">
+            </a>
+            <a
+              href="mailto:ssg@cit.edu"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Email CIT-U Supreme Student Government via Outlook"
+              className="ssg-icon-hover inline-flex items-center justify-center"
+            >
               <Image width={20} height={20} src="/outlook_logo.svg" alt="Outlook logo"/>
-            </Link>
+            </a>
           </div>
         </div>
 
@@ -38,10 +62,20 @@ function FooterBar() {
 
       <div
         className="border-t border-light-neutral pt-3 w-full flex max-sm:flex-col max-sm:gap-8 justify-between text-sm">
-        <span>© 2025 All rights reserved</span>
+        <span>© 2026 CIT-U Supreme Student Government. All rights reserved.</span>
         <div className="flex gap-8">
-          <span>Privacy Policy</span>
-          <span>Terms and Conditions</span>
+          <Link
+            href="/privacy-policy"
+            className="transition-colors duration-150 hover:text-gold-light underline-offset-4 hover:underline"
+          >
+            Privacy Policy
+          </Link>
+          <Link
+            href="/terms-and-conditions"
+            className="transition-colors duration-150 hover:text-gold-light underline-offset-4 hover:underline"
+          >
+            Terms and Conditions
+          </Link>
         </div>
       </div>
     </footer>

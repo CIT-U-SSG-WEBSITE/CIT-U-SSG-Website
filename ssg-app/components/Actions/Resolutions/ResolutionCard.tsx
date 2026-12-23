@@ -11,10 +11,10 @@ interface Props {
 
 function ResolutionCard({ resolution, showVotes = false }: Props) {
   return (
-    <div className="flex flex-col gap-6 p-4 md:p-6 rounded-3xl bg-near-white shadow-3xl shadow-lxl shadow-dark-neutral/10">
+    <div className="ssg-card-hover flex flex-col gap-6 p-4 md:p-6 rounded-3xl bg-near-white shadow-3xl shadow-lxl shadow-dark-neutral/10 hover:shadow-lg">
       <div className="flex flex-col w-full gap-2">
         <span className="text-xs font-medium uppercase px-1">{resolution.number && resolution.is_adopted ? (<>Resolution #<span className="font-medium text-sm">{resolution.number!}</span></>) : "Proposed Resolution" }</span>
-        <Link href={`/actions/resolutions/${resolution.id}`} className="font-serif font-medium leading-[160%] px-1 text-base md:text-lg italic">
+        <Link href={`/actions/resolutions/${resolution.id}`} className="font-serif font-medium leading-[160%] px-1 text-base md:text-lg italic transition-colors duration-150 hover:text-maroon">
           {resolution.is_adopted ? "A Resolution" : "A Proposed Resolution"} {resolution.title}
         </Link>
       </div>
@@ -100,7 +100,7 @@ function ResolutionCard({ resolution, showVotes = false }: Props) {
             </div>
           </div>
         ) : resolution.session_id && resolution.session_number && resolution.session_type ? (
-          <Link href={`/actions/sessions/${resolution.session_id}`} className={`flex text-xs font-medium w-fit ${resolution.session_type === "EMERGENCY" ? "bg-maroon-light" : "bg-gold"} text-near-white px-3 py-1 rounded-full font-medium`}>
+          <Link href={`/actions/sessions/${resolution.session_id}`} className={`flex text-xs font-medium w-fit ${resolution.session_type === "EMERGENCY" ? "bg-maroon-light" : "bg-gold"} text-near-white px-3 py-1 rounded-full font-medium transition-opacity duration-150 hover:opacity-90`}>
             {`${toOrdinal(resolution.session_number)} ${resolution.session_type.charAt(0) + resolution.session_type.slice(1).toLowerCase()} Session`}
           </Link>
         ) : (

@@ -1,6 +1,8 @@
 import * as React from "react";
 import HeaderBar from "@/components/Header/HeaderBar";
 import FooterBar from "@/components/Footer/FooterBar";
+import InitialSplash from "@/components/ui/InitialSplash";
+import PageTransition from "@/components/ui/PageTransition";
 
 export default function MainLayout({
   children,
@@ -9,9 +11,10 @@ export default function MainLayout({
 }>) {
   return (
     <>
+      <InitialSplash />
       <HeaderBar />
       <main className="mt-[84px] md:mt-[120px] min-h-screen">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
       <FooterBar />
     </>

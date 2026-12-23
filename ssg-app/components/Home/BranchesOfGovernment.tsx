@@ -67,7 +67,7 @@ function BranchesOfGovernment() {
               return (
                 <div key={index} className="flex flex-col gap-4 md:gap-6 lg:gap-8 w-full items-start">
                   <div className="flex gap-4 items-center">
-                    <div className="flex rounded-full w-12 h-12 p-2.5 bg-gold text-light-neutral justify-center items-center">
+                    <div className="flex rounded-full w-12 h-12 p-2.5 bg-gold text-light-neutral justify-center items-center transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]">
                       <Icon size={32} strokeWidth={2} />
                     </div>
                     <div className="flex flex-col grow-1 items-start">
@@ -77,10 +77,10 @@ function BranchesOfGovernment() {
                   <div className="flex flex-col gap-6 lg:gap-8 w-full items-start">
                     <div className="CONTENT flex flex-col gap-4 w-full pl-2">
                       <span>{branch.description}</span>
-                      <Link href={branch.url}>
+                      <Link href={branch.url} className="group w-fit">
                         <Button variant="ghost" className="!px-0">
                           Learn more
-                          <ArrowRight />
+                          <ArrowRight className="group-hover:translate-x-1" />
                         </Button>
                       </Link>
                     </div>
@@ -96,7 +96,7 @@ function BranchesOfGovernment() {
               const Icon = branch.icon;
               return (
                 <div key={index} className="flex lg:flex-col gap-6 lg:gap-8 w-full items-start">
-                  <div className="rounded-full p-3 bg-gold text-light-neutral">
+                  <div className="rounded-full p-3 bg-gold text-light-neutral transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]">
                     <Icon size={32} strokeWidth={2} />
                   </div>
                   <div className="flex flex-col gap-6 lg:gap-8 w-full items-start">
@@ -104,10 +104,10 @@ function BranchesOfGovernment() {
                       <span className="text-2xl font-serif font-bold">The {branch.name}</span>
                       <span>{branch.description}</span>
                     </div>
-                    <Link href={branch.url}>
+                    <Link href={branch.url} className="group w-fit">
                       <Button variant="ghost" className="!px-0">
                         Learn more
-                        <ArrowRight />
+                        <ArrowRight className="group-hover:translate-x-1" />
                       </Button>
                     </Link>
                   </div>

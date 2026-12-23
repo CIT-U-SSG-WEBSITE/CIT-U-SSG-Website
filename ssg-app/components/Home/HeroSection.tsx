@@ -23,7 +23,7 @@ function HeroSection() {
           src="/banner-ssg.jpg"
           alt="CIT-U Supreme Student Government banner"
           fetchPriority="high"
-          className=" object-cover rounded-3xl h-full"
+          className="object-cover rounded-3xl h-full transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.015]"
         />
       </div>
     </section>

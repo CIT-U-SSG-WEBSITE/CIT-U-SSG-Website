@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useEffect } from "react";
+import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {AlignRight as Hamburger} from 'lucide-react';
@@ -49,21 +49,26 @@ const headerLinks : linkGroup[] = [
   },
 ];
 
+function subscribeToMobileQuery(callback: () => void) {
+  const mediaQuery = window.matchMedia("(max-width: 640px)");
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia("(max-width: 640px)").matches;
+}
+
 function HeaderBar() {
-  const [isMobile, setIsMobile] = useState(false);
-  
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 640px)");
-    setIsMobile(mediaQuery.matches);
-    
-    const handler = (event: MediaQueryListEvent) => setIsMobile(event.matches);
-    mediaQuery.addEventListener("change", handler);
-    return () => mediaQuery.removeEventListener("change", handler);
-  }, []);
+  const isMobile = useSyncExternalStore(
+    subscribeToMobileQuery,
+    getMobileSnapshot,
+    () => false
+  );
   
   return (
     <header className="flex w-full px-4 sm:px-6 md:px-8 lg:px-12 py-3 md:py-6 justify-between fixed top-0 z-50 bg-background/90 backdrop-blur-lg text-dark-neutral">
-      <Link href="/" className="flex gap-3 items-center">
+      <Link href="/" className="flex gap-3 items-center transition-transform duration-200 active:scale-[0.97]">
         <Image width={40} height={40} src="/logo.png" alt="Website logo" className="h-8 w-auto" style={{ width: "auto" }}/>
         <span className="font-bold hidden lg:block font-serif text-md select-none">
           CIT-U Supreme Student Government
@@ -91,14 +96,14 @@ function HeaderBar() {
                       <span className="text-lg font-serif flex">{linkGroup.title}</span>
                       <div className="flex flex-col gap-4 text-balance">
                         {linkGroup.links.map((link) => (
-                          <Link key={link.href} href={link.href} className="text-sm">
+                          <Link key={link.href} href={link.href} className="text-sm transition-colors duration-150 hover:text-maroon">
                             {link.name}
                           </Link>
                         ))}
                       </div>
                     </div>
                   ) : (
-                    <Link href={linkGroup.links} className="text-lg font-serif flex">{linkGroup.title}</Link>
+                    <Link href={linkGroup.links} className="text-lg font-serif flex transition-colors duration-150 hover:text-maroon">{linkGroup.title}</Link>
                   )}
                 </React.Fragment>
               ))}

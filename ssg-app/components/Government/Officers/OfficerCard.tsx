@@ -15,7 +15,7 @@ function OfficerCard({ officer }: Props) {
   return (
     <>
       {/* Mobile layout (< md) */}
-      <div className="flex md:hidden w-full rounded-4xl bg-near-white gap-4 p-2 items-center border border-light-neutral">
+      <div className="ssg-card-hover flex md:hidden w-full rounded-4xl bg-near-white gap-4 p-2 items-center border border-light-neutral">
         {photoSrc ? (
           <div className="flex h-20 w-20 shrink-0 justify-center items-start rounded-3xl bg-maroon_gradient overflow-hidden">
             <img
@@ -55,7 +55,7 @@ function OfficerCard({ officer }: Props) {
       </div>
 
       {/* Desktop / tablet layout (>= md) */}
-      <div className="hidden md:flex flex-col gap-4 w-full h-fit">
+      <div className="ssg-card-hover hidden md:flex flex-col gap-4 w-full h-fit">
         {photoSrc ? (
           <div className="flex h-[256px] w-full justify-center items-start rounded-3xl bg-maroon_gradient overflow-hidden">
             <img

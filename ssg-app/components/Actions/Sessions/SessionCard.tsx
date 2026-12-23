@@ -14,7 +14,7 @@ type Props = {
 
 export default function SessionCard({session}: Props) {
   return (
-    <div className="bg-near-white w-full h-fit rounded-3xl shadow-md overflow-hidden flex flex-col md:flex-row items-start md:items-center p-3 md:py-2 md:px-3 gap-4 md:gap-6 shrink-0 !border-none">
+    <div className="ssg-card-hover bg-near-white w-full h-fit rounded-3xl shadow-md hover:shadow-lg overflow-hidden flex flex-col md:flex-row items-start md:items-center p-3 md:py-2 md:px-3 gap-4 md:gap-6 shrink-0 !border-none">
       {/* Image as background */}
       <div
         className="justify-between w-full md:w-[300px] lg:w-[240px] xl:w-[300px] h-[184px] rounded-xl overflow-hidden flex-shrink-0 bg-cover bg-center"
@@ -47,10 +47,10 @@ export default function SessionCard({session}: Props) {
         </div>
 
         {/* Learn More */}
-        <Link href={`/actions/sessions/${session.id}`}>
+        <Link href={`/actions/sessions/${session.id}`} className="group w-fit">
           <Button variant="ghost" className="!px-0 cursor-pointer hover:underline hover:text-gold">
             Learn more
-            <ArrowRight />
+            <ArrowRight className="group-hover:translate-x-1" />
           </Button>
         </Link>
       </div>
