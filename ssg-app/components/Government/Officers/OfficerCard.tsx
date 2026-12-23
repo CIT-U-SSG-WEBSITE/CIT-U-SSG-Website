@@ -44,9 +44,9 @@ function OfficerCard({ officer, stripCommissionPrefix = false }: Props) {
   return (
     <>
       {/* Mobile layout (< md) */}
-      <div className="ssg-card-hover flex md:hidden w-full rounded-4xl bg-near-white gap-4 p-2 items-center border border-light-neutral">
+      <div className="ssg-card-hover flex md:hidden w-full rounded-3xl sm:rounded-4xl bg-near-white gap-3.5 sm:gap-4 p-2.5 items-center border border-light-neutral">
         {photoSrc ? (
-          <div className="flex h-20 w-20 shrink-0 justify-center items-start rounded-3xl bg-maroon_gradient overflow-hidden">
+          <div className="flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 justify-center items-start rounded-2xl sm:rounded-3xl bg-maroon_gradient overflow-hidden">
             <img
               src={photoSrc}
               alt={fullName || displayPosition}
@@ -54,28 +54,28 @@ function OfficerCard({ officer, stripCommissionPrefix = false }: Props) {
             />
           </div>
         ) : (
-          <div className="flex h-20 w-20 shrink-0 pt-2 px-3 justify-center items-center rounded-3xl bg-maroon_gradient overflow-hidden">
-            <UserIcon className="w-20 h-20 text-light-neutral/80" />
+          <div className="flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 pt-2 px-2.5 sm:px-3 justify-center items-center rounded-2xl sm:rounded-3xl bg-maroon_gradient overflow-hidden">
+            <UserIcon className="w-full h-full text-light-neutral/80" />
           </div>
         )}
-        <div className="flex flex-col">
+        <div className="flex flex-col min-w-0">
           {fullName ? (
             <>
-              <span className="font-serif text-lg font-medium text-dark-neutral">
+              <span className="font-serif text-base sm:text-lg font-medium text-dark-neutral break-words">
                 {fullName}
               </span>
-              <span className="font-sans text-sm text-dark-neutral opacity-70">
+              <span className="font-sans text-xs sm:text-sm text-dark-neutral opacity-70 break-words">
                 {displayPosition}
                 {!stripCommissionPrefix && initials ? ` • ${initials}` : ""}
               </span>
             </>
           ) : (
             <>
-              <span className="font-serif text-lg font-medium text-dark-neutral">
+              <span className="font-serif text-base sm:text-lg font-medium text-dark-neutral break-words">
                 {displayPosition}
               </span>
               {!stripCommissionPrefix && initials && (
-                <span className="font-sans text-sm text-dark-neutral opacity-70">
+                <span className="font-sans text-xs sm:text-sm text-dark-neutral opacity-70 break-words">
                   {initials}
                 </span>
               )}

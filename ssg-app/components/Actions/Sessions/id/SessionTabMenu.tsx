@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/Button";
 import { useSearchParams } from 'next/navigation';
 
@@ -10,25 +10,26 @@ type Props = {
 
 function SessionTabMenu({ tabs }: Props) {
   const searchParams = useSearchParams();
-  const [currentTab, setCurrentTab] = useState<string>(tabs[0]);
-  
-  useEffect(() => {
-    const tabParam = searchParams.get("tab");
-    if (tabParam && tabs.includes(tabParam)) {
-      setCurrentTab(tabParam);
-    }
-  }, [searchParams, tabs]);
-  
+  const [selectedTab, setSelectedTab] = useState<string | null>(null);
+
+  const tabParam = searchParams.get("tab");
+  const currentTab =
+    selectedTab && tabs.includes(selectedTab)
+      ? selectedTab
+      : tabParam && tabs.includes(tabParam)
+        ? tabParam
+        : tabs[0];
+
   const handleTabClick = (clickedTab: string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("tab", clickedTab);
     window.history.replaceState(null, '', `?${params.toString()}`);
-    setCurrentTab(clickedTab); // update local state
+    setSelectedTab(clickedTab);
   };
-  
+
   return (
-    <nav>
-      <ul className="flex gap-8">
+    <nav className="w-full overflow-x-auto scrollbar-thin pb-1">
+      <ul className="flex gap-5 sm:gap-8">
         {tabs.map((tab) => (
           <li key={tab} className={`font-serif pb-1.5 flex w-fit transition-all duration-300 border-b-4 ${currentTab === tab ? "font-bold border-gold" : "border-transparent"}`}>
             <Button

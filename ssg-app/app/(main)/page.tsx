@@ -18,7 +18,7 @@ export default async function Home() {
   }
 
   return (
-    <div className="w-full h-fit flex flex-col gap-24 md:gap-36 items-center md:pt-10 pb-24 md:pb-36 max-md:pt-4">
+    <div className="w-full h-fit flex flex-col gap-14 sm:gap-20 md:gap-32 items-center pt-4 md:pt-10 pb-16 md:pb-32">
       <HeroSection />
       <PresidentialMessage />
       <MeetTheAdministration officers={execomOfficers} />

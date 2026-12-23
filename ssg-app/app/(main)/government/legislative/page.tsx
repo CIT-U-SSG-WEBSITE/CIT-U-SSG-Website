@@ -32,7 +32,7 @@ async function Page() {
   return (
     <div className="flex flex-col w-full h-fit gap-16">
       <div className="w-full flex flex-col gap-10">
-        <div className="flex h-[240px] md:h-[360px] lg:h-[420px] rounded-3xl object-cover w-full justify-center items-start overflow-hidden bg-near-white">
+        <div className="flex h-[180px] sm:h-[240px] md:h-[360px] lg:h-[420px] rounded-3xl object-cover w-full justify-center items-start overflow-hidden bg-near-white">
           <img
             src="/banner-legislative.png"
             alt="Legislative Branch banner"
@@ -43,7 +43,7 @@ async function Page() {
       
         <div className="flex flex-col gap-5 w-full">
           <div className="flex flex-col w-full gap-1">
-            <h1 className="font-serif text-3xl font-medium">Legislative Branch</h1>
+            <h1 className="font-serif text-2xl sm:text-3xl font-medium">Legislative Branch</h1>
             <span className="text-lg">Voices United for Progress</span>
           </div>
           <p>The Legislative Branch, embodied by the Student Congress and led by the House Speaker, represents the voice of every college and department. Through its <i>committees</i> and sessions, it crafts student policies, passes resolutions, and exercises oversight to advance Technologian welfare.</p>

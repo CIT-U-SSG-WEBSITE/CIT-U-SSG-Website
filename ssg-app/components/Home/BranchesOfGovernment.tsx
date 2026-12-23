@@ -41,7 +41,7 @@ function BranchesOfGovernment() {
     <section className="w-full max-w-[1320px] flex flex-col gap-12 md:gap-16 px-4 md:px-10 lg:px-16">
       <div className="flex flex-col lg:flex-row justify-between lg:items-end gap-6 lg:gap-0">
         <div className="flex flex-col lg:max-w-[600px] gap-2">
-          <span className="font-serif text-3xl font-medium leading-[120%]">Branches of government</span>
+          <span className="font-serif text-2xl sm:text-3xl font-medium leading-[120%]">Branches of government</span>
           <span>The Supreme Student Government stands on three strong pillars, each playing a unique role, working together to serve and represent every Technologian.
             </span>
         </div>

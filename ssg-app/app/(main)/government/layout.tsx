@@ -16,10 +16,10 @@ const links : linkPair[] = [
 
 function Layout({ children }: LayoutProps) {
   return (
-    <div className="flex flex-col lg:flex-row w-full px-4 md:px-8 mb-20 md:mb-30 lg:mb-40 lg:px-16 gap-8">
+    <div className="flex flex-col lg:flex-row w-full px-4 md:px-8 mb-14 md:mb-24 lg:mb-36 lg:px-16 gap-6 lg:gap-8">
       <SideNavigation links={links} defaultLink={"Officers"} />
-      <section className="flex justify-center items-center w-full h-full">
-        <div className="flex max-w-[960px] grow">
+      <section className="flex justify-center items-center w-full h-full min-w-0">
+        <div className="flex max-w-[960px] grow min-w-0">
           {children}
         </div>
       </section>

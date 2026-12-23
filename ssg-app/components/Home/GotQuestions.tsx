@@ -46,10 +46,10 @@ function GotQuestions() {
   };
 
   return (
-    <section className="w-full max-w-[1320px] flex flex-col lg:flex-row gap-16 px-8 md:px-12 lg:px-20">
-      <div className="flex flex-col max-w-[480px] gap-8">
+    <section className="w-full max-w-[1320px] flex flex-col lg:flex-row gap-10 sm:gap-16 px-4 sm:px-8 md:px-12 lg:px-20">
+      <div className="flex flex-col max-w-[480px] gap-6 sm:gap-8">
         <div className="flex flex-col gap-2">
-          <span className="font-serif text-3xl font-bold">Got questions? We’ve got answers.</span>
+          <span className="font-serif text-2xl sm:text-3xl font-bold">Got questions? We’ve got answers.</span>
           <span>Whether you’ve got a concern, a suggestion, or just want to connect, we here for you.
             </span>
         </div>
@@ -62,7 +62,7 @@ function GotQuestions() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="flex flex-col p-7 gap-8 rounded-3xl bg-near-white shadow-md w-full text-dark-neutral">
+      <form onSubmit={handleSubmit} className="flex flex-col p-5 sm:p-7 gap-6 sm:gap-8 rounded-3xl bg-near-white shadow-md w-full text-dark-neutral">
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2 w-full">
             <Label htmlFor="email" className="!text-sm !font-normal ml-1">Institutional email</Label>

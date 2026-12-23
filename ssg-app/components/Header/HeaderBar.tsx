@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useSyncExternalStore } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {AlignRight as Hamburger} from 'lucide-react';
@@ -61,6 +61,7 @@ function getMobileSnapshot() {
 }
 
 function HeaderBar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isMobile = useSyncExternalStore(
     subscribeToMobileQuery,
     getMobileSnapshot,
@@ -68,9 +69,12 @@ function HeaderBar() {
   );
   
   return (
-    <header className="flex w-full px-4 sm:px-6 md:px-8 lg:px-12 py-3 md:py-6 justify-between fixed top-0 z-50 bg-background/90 backdrop-blur-lg text-dark-neutral">
-      <Link href="/" className="flex gap-3 items-center transition-transform duration-200 active:scale-[0.97]">
+    <header className="flex w-full items-center px-4 sm:px-6 md:px-8 lg:px-12 py-3 md:py-6 justify-between fixed top-0 z-50 bg-background/90 backdrop-blur-lg text-dark-neutral">
+      <Link href="/" className="flex gap-2.5 sm:gap-3 items-center transition-transform duration-200 active:scale-[0.97]">
         <Image width={40} height={40} src="/logo.png" alt="Website logo" className="h-8 w-auto" style={{ width: "auto" }}/>
+        <span className="font-bold lg:hidden font-serif text-sm sm:text-base select-none">
+          CIT-U SSG
+        </span>
         <span className="font-bold hidden lg:block font-serif text-md select-none">
           CIT-U Supreme Student Government
         </span>
@@ -82,29 +86,40 @@ function HeaderBar() {
        In tab and desktop, it renders a row of link tabs.
        */
         isMobile ? (
-        <Sheet>
+        <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost">
+            <Button variant="ghost" size="icon" aria-label="Open navigation menu">
               <Hamburger />
             </Button>
           </SheetTrigger>
-          <SheetContent >
-            <div className="flex flex-col py-12 gap-10 px-6 overflow-y-auto scrollbar-thin">
+          <SheetContent>
+            <div className="flex flex-col py-12 gap-8 px-6 overflow-y-auto scrollbar-thin">
               {headerLinks.map((linkGroup) => (
                 <React.Fragment key={linkGroup.title}>
                   {Array.isArray(linkGroup.links) ? (
-                    <div className="flex flex-col gap-4">
-                      <span className="text-lg font-serif flex">{linkGroup.title}</span>
-                      <div className="flex flex-col gap-4 text-balance">
+                    <div className="flex flex-col gap-3">
+                      <span className="text-lg font-serif font-bold text-maroon flex">{linkGroup.title}</span>
+                      <div className="flex flex-col gap-1 text-balance">
                         {linkGroup.links.map((link) => (
-                          <Link key={link.href} href={link.href} className="text-sm transition-colors duration-150 hover:text-maroon">
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="py-1.5 text-base transition-colors duration-150 hover:text-maroon"
+                          >
                             {link.name}
                           </Link>
                         ))}
                       </div>
                     </div>
                   ) : (
-                    <Link href={linkGroup.links} className="text-lg font-serif flex transition-colors duration-150 hover:text-maroon">{linkGroup.title}</Link>
+                    <Link
+                      href={linkGroup.links}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="py-1 text-lg font-serif font-bold text-maroon flex transition-colors duration-150 hover:text-maroon-light"
+                    >
+                      {linkGroup.title}
+                    </Link>
                   )}
                 </React.Fragment>
               ))}

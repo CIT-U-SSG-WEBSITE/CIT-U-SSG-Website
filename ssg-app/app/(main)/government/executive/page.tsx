@@ -35,7 +35,7 @@ async function Page() {
   return (
     <div className="flex flex-col w-full h-fit gap-16">
       <div className="w-full flex flex-col gap-10">
-        <div className="flex h-[240px] md:h-[360px] lg:h-[420px] rounded-3xl object-cover w-full justify-center items-start overflow-hidden bg-near-white">
+        <div className="flex h-[180px] sm:h-[240px] md:h-[360px] lg:h-[420px] rounded-3xl object-cover w-full justify-center items-start overflow-hidden bg-near-white">
           <img
             src="/banner-executive.png"
             alt="Executive Branch banner"
@@ -46,7 +46,7 @@ async function Page() {
         
         <div className="flex flex-col gap-5 w-full">
           <div className="flex flex-col w-full gap-1">
-            <h1 className="font-serif text-3xl font-medium">Executive Branch</h1>
+            <h1 className="font-serif text-2xl sm:text-3xl font-medium">Executive Branch</h1>
             <span className="text-lg">Leading with Vision and Action</span>
           </div>
           <p>The Executive Branch, led by the SSG President, drives the Supreme Student Government&apos;s initiatives. Supported by its <i>commissions</i>, it turns student concerns into action, oversees programs, and works with all sectors to uphold student welfare through responsive leadership and service.</p>

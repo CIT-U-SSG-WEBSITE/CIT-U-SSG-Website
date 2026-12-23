@@ -14,10 +14,10 @@ function OfficerProfileCard({ officer }: Props) {
   return (
     <div
       key={officer.id}
-      className="w-full rounded-4xl bg-near-white flex gap-4 py-3 px-3 items-center border border-light-neutral"
+      className="w-full rounded-3xl sm:rounded-4xl bg-near-white flex gap-3.5 sm:gap-4 p-2.5 sm:p-3 items-center border border-light-neutral"
     >
       {photoSrc ? (
-        <div className="flex h-20 w-20 shrink-0 justify-center items-start rounded-3xl bg-maroon_gradient overflow-hidden">
+        <div className="flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 justify-center items-start rounded-2xl sm:rounded-3xl bg-maroon_gradient overflow-hidden">
           <img
             src={photoSrc}
             alt={fullName || officer.position}
@@ -25,27 +25,27 @@ function OfficerProfileCard({ officer }: Props) {
           />
         </div>
       ) : (
-        <div className="flex h-20 w-20 shrink-0 pt-2 px-3 justify-center items-center rounded-3xl bg-maroon_gradient overflow-hidden">
-          <UserIcon className="w-20 h-20 text-light-neutral/80" />
+        <div className="flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 pt-2 px-2.5 sm:px-3 justify-center items-center rounded-2xl sm:rounded-3xl bg-maroon_gradient overflow-hidden">
+          <UserIcon className="w-full h-full text-light-neutral/80" />
         </div>
       )}
-      <div className="flex flex-col">
+      <div className="flex flex-col min-w-0">
         {fullName ? (
           <>
-            <span className="font-serif text-lg font-bold text-dark-neutral">
+            <span className="font-serif text-base sm:text-lg font-bold text-dark-neutral break-words">
               {fullName}
             </span>
-            <span className="font-sans text-base text-dark-neutral opacity-70">
+            <span className="font-sans text-xs sm:text-sm md:text-base text-dark-neutral opacity-70 break-words">
               {officer.position}{initials ? ` • ${initials}` : ""}
             </span>
           </>
         ) : (
           <>
-            <span className="font-serif text-lg font-bold text-dark-neutral">
+            <span className="font-serif text-base sm:text-lg font-bold text-dark-neutral break-words">
               {officer.position}
             </span>
             {initials && (
-              <span className="font-sans text-base text-dark-neutral opacity-70">
+              <span className="font-sans text-xs sm:text-sm md:text-base text-dark-neutral opacity-70 break-words">
                 {initials}
               </span>
             )}

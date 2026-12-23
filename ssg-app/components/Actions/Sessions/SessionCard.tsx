@@ -38,9 +38,9 @@ export default function SessionCard({session}: Props) {
       </div>
 
       {/* Content */}
-      <div className="flex flex-col justify-between flex-grow max-md:px-2 md:pt-5 md:pb-3 gap-4 md:pr-6">
+      <div className="flex flex-col justify-between flex-grow min-w-0 max-md:px-2 md:pt-5 md:pb-3 gap-4 md:pr-6">
         <div className="flex flex-col gap-1">
-          <h2 className="text-2xl font-medium font-serif text-dark-neutral">
+          <h2 className="text-xl sm:text-2xl font-medium font-serif text-dark-neutral">
             {session.numberOrdinal} {session.type.charAt(0) + session.type.slice(1).toLowerCase()} Session
           </h2>
           <p className="text-sm italic">

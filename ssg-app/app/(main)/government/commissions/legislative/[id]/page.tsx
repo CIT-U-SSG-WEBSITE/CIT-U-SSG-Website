@@ -33,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <div className="flex flex-col w-full h-fit gap-12">
       <BackButton fallbackHref="/government/legislative" label="Back" />
 
-      <div className="flex h-[240px] md:h-[360px] lg:h-[420px] rounded-3xl object-cover w-full justify-center items-start overflow-hidden bg-near-white">
+      <div className="flex h-[180px] sm:h-[240px] md:h-[360px] lg:h-[420px] rounded-3xl object-cover w-full justify-center items-start overflow-hidden bg-near-white">
         <img
           src="/banner-legislative.png"
           alt="commission banner"
@@ -44,9 +44,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
       <div className="flex flex-col gap-5 w-full">
         <div className="flex flex-col w-full gap-1">
-          <div className="flex items-center gap-4">
-            <img src="/logo.png" alt="Logo" className="w-16 h-16 object-contain" />
-            <h1 className="font-serif text-3xl font-bold">{commission.name}</h1>
+          <div className="flex items-center gap-3 sm:gap-4">
+            <img src="/logo.png" alt="Logo" className="w-12 h-12 sm:w-16 sm:h-16 shrink-0 object-contain" />
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold">{commission.name}</h1>
           </div>
         </div>
         <p>{commission.full_description}</p>

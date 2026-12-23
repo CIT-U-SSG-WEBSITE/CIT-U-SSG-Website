@@ -62,11 +62,11 @@ export default function SearchBar({ placeholder = "Search something..." }: Props
   const showClear = trimmedSearchTerm.length > 0
   
   return (
-    <div className="flex justify-between items-center w-full max-w-[480px] gap-4 px-6 py-1.5 !bg-near-white shadow-2xl/10 text-dark-neutral rounded-full focus-within:ring-2 focus-within:ring-ring/50 focus-within:border-ring">
+    <div className="flex justify-between items-center w-full min-w-0 max-w-[480px] gap-3 sm:gap-4 px-4 sm:px-6 py-1.5 !bg-near-white shadow-2xl/10 text-dark-neutral rounded-full focus-within:ring-2 focus-within:ring-ring/50 focus-within:border-ring">
       <input
         ref={inputRef}
         placeholder={placeholder}
-        className="!text-base w-full !p-0 !shadow-none placeholder:text-dark-neutral !focus-visible:border-none !focus-visible:ring-0 !outline-none"
+        className="!text-base min-w-0 w-full !p-0 !shadow-none placeholder:text-dark-neutral !focus-visible:border-none !focus-visible:ring-0 !outline-none"
         value={searchTerm}
         onChange={(e) => setSearch(e.target.value)}
         onKeyDown={handleKeyDown}

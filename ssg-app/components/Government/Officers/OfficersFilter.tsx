@@ -66,7 +66,7 @@ export function OfficersFilter({ commissions }: OfficersFilterProps) {
       <DropdownMenuTrigger asChild>
         <Button
           variant="secondary"
-          className="text-dark-neutral/90 !gap-5 !pl-5 !pr-4 !py-1.5"
+          className="text-dark-neutral/90 w-full sm:w-fit justify-between !gap-4 !px-5 !py-2 sm:!py-1.5"
         >
           <span>Filter</span>
           <ListFilter />
@@ -74,7 +74,7 @@ export function OfficersFilter({ commissions }: OfficersFilterProps) {
       </DropdownMenuTrigger>
       
       <DropdownMenuContent
-        className="w-80"
+        className="w-[min(20rem,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto"
         align="end"
         sideOffset={8}
         onCloseAutoFocus={e => e.preventDefault()}

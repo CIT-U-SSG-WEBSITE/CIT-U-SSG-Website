@@ -14,7 +14,7 @@ export default function MainLayout({
     <>
       <InitialSplash />
       <HeaderBar />
-      <main className="mt-[84px] md:mt-[120px] min-h-screen">
+      <main className="mt-[68px] md:mt-[120px] min-h-screen overflow-x-clip">
         <PageTransition>{children}</PageTransition>
       </main>
       <FooterBar />

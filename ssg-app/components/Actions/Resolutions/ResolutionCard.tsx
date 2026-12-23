@@ -12,31 +12,31 @@ interface Props {
 function ResolutionCard({ resolution, showVotes = false }: Props) {
   return (
     <div className="ssg-card-hover flex flex-col gap-6 p-4 md:p-6 rounded-3xl bg-near-white shadow-3xl shadow-lxl shadow-dark-neutral/10 hover:shadow-lg">
-      <div className="flex flex-col w-full gap-2">
+      <div className="flex flex-col w-full gap-2 min-w-0">
         <span className="text-xs font-medium uppercase px-1">{resolution.number && resolution.is_adopted ? (<>Resolution #<span className="font-medium text-sm">{resolution.number!}</span></>) : "Proposed Resolution" }</span>
-        <Link href={`/actions/resolutions/${resolution.id}`} className="font-serif font-medium leading-[160%] px-1 text-base md:text-lg italic transition-colors duration-150 hover:text-maroon">
+        <Link href={`/actions/resolutions/${resolution.id}`} className="font-serif font-medium leading-[160%] px-1 text-base md:text-lg italic transition-colors duration-150 hover:text-maroon break-words">
           {resolution.is_adopted ? "A Resolution" : "A Proposed Resolution"} {resolution.title}
         </Link>
       </div>
-      <div className="w-full flex flex-col md:flex-row gap-8 justify-between md:items-end">
+      <div className="w-full flex flex-col md:flex-row gap-5 md:gap-8 justify-between md:items-end">
         {resolution.author ? (
-          <div className="flex gap-3">
-            <div className="w-15 h-15 rounded-full bg-gold_gradient">
+          <div className="flex gap-3 items-center min-w-0">
+            <div className="w-14 h-14 sm:w-15 sm:h-15 shrink-0 rounded-full bg-gold_gradient">
               {resolution.author.photo ? (
-                <div className="flex w-15 h-15 rounded-full bg-gold_gradient justify-center items-start overflow-hidden">
+                <div className="flex w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-gold_gradient justify-center items-start overflow-hidden">
                   <img
                     src={`/api/images?filename=${encodeURIComponent(resolution.author.photo)}`}
                     alt="officer photo"
                     className="w-full object-cover mt-1/2" />
                 </div>
               ) : (
-                <div className="flex w-15 h-15 rounded-full bg-gold_gradient px-3 justify-center items-center overflow-hidden">
+                <div className="flex w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-gold_gradient px-3 justify-center items-center overflow-hidden">
                   <UserIcon className="w-20 h-20 text-light-neutral/80" />
                 </div>
               )}
             </div>
-            <div className="flex flex-col justify-center">
-              <span className="text-lg font-medium">
+            <div className="flex flex-col justify-center min-w-0">
+              <span className="text-base sm:text-lg font-medium break-words">
                 {`Hon. ${resolution.author.firstname} ${resolution.author.lastname}`}
               </span>
               <div className="flex gap-2">

@@ -8,7 +8,7 @@ function Page() {
 
   return (
     <div id="constitution-top" className="scroll-mt-32 flex flex-col w-full h-fit gap-12">
-      <div className="flex h-[240px] md:h-[360px] lg:h-[420px] rounded-3xl object-cover w-full justify-center items-start overflow-hidden bg-near-white">
+      <div className="flex h-[180px] sm:h-[240px] md:h-[360px] lg:h-[420px] rounded-3xl object-cover w-full justify-center items-start overflow-hidden bg-near-white">
         <img
           src="/banner-constitution.png"
           alt="constitution photo"
@@ -19,7 +19,7 @@ function Page() {
 
       <div className="flex flex-col gap-5 w-full">
         <div className="flex flex-col w-full gap-1">
-          <h1 className="font-serif text-3xl font-bold">{constitution.title}</h1>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold">{constitution.title}</h1>
         </div>
 
         {/* Per-article shortcut buttons */}

@@ -20,7 +20,7 @@ export default async function Page() {
   
   return (
     <div className="flex flex-col w-full h-fit min-h-screen bg-light-neutral">
-      <div className="flex justify-between items-center gap-4 mb-10">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4 mb-6 sm:mb-10">
         <SearchBar placeholder="Search for a session..." />
         <SessionFilter sessionTypes={sessionTypes} />
       </div>
