@@ -367,7 +367,7 @@
 }
 
 .animate-page-enter {
-  animation: ssg-page-enter 320ms var(--ease-out) both;
+  animation: ssg-page-enter 320ms var(--ease-out) backwards;
 }
 
 .animate-crest-enter {
@@ -450,7 +450,7 @@
   }
 
   .animate-page-enter {
-    animation: ssg-fade-only 160ms ease-out both;
+    animation: ssg-fade-only 160ms ease-out backwards;
   }
 
   .animate-crest-enter,

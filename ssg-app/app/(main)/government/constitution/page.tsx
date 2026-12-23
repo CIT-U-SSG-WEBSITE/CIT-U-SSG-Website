@@ -2,7 +2,6 @@ import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import {Constitution} from "@/backend/models/constitutionModel";
 import {constitution2024} from "@/data_port/constitution";
-import ScrollToTopButton from "@/components/ui/ScrollToTopButton";
 
 function Page() {
   const constitution : Constitution = constitution2024;
@@ -93,8 +92,6 @@ function Page() {
           <span>Back to top</span>
         </a>
       </div>
-
-      <ScrollToTopButton />
     </div>
   );
 }

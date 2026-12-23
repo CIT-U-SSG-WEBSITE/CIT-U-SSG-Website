@@ -3,6 +3,7 @@ import HeaderBar from "@/components/Header/HeaderBar";
 import FooterBar from "@/components/Footer/FooterBar";
 import InitialSplash from "@/components/ui/InitialSplash";
 import PageTransition from "@/components/ui/PageTransition";
+import ScrollToTopButton from "@/components/ui/ScrollToTopButton";
 
 export default function MainLayout({
   children,
@@ -17,6 +18,7 @@ export default function MainLayout({
         <PageTransition>{children}</PageTransition>
       </main>
       <FooterBar />
+      <ScrollToTopButton />
     </>
   );
 }

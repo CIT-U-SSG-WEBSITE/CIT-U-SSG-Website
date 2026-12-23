@@ -11,7 +11,7 @@ export default function ScrollToTopButton() {
 
   useEffect(() => {
     const onScroll = () => {
-      setVisible(window.scrollY > 360);
+      setVisible(window.scrollY > 240);
     };
 
     onScroll();
@@ -36,7 +36,7 @@ export default function ScrollToTopButton() {
       onClick={handleClick}
       aria-label="Back to top"
       title="Back to top"
-      className={`fixed bottom-6 right-6 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-maroon_gradient text-near-white shadow-lg transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:opacity-95 active:scale-95 ${
+      className={`fixed bottom-6 right-6 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-maroon_gradient text-near-white shadow-lg transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:opacity-95 active:scale-95 ${
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"
