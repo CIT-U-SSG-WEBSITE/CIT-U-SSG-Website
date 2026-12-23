@@ -7,13 +7,16 @@ type Props = {
 }
 
 function SessionSummary({ summary }: Props) {
-  const paragraphs = summary?.split("\\n");
-  
+  const paragraphs = (summary || "")
+    .split(/\\n|\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
   return (
     <div className="w-full flex flex-col gap-4 text-dark-neutral mt-2">
-      {paragraphs && paragraphs.map((line, index) => (
+      {paragraphs.map((line, index) => (
         <p key={index}>
-          {line.trim()}
+          {line}
         </p>
       ))}
     </div>

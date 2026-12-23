@@ -7,13 +7,55 @@ import {
   insertSessionAgendaBulk,
   insertSessionAttendanceBulk,
 } from "@/backend/repositories/sessionRepo";
-import { SessionModel, SessionModelPlus, SessionType } from "@/backend/models/sessionModel";
+import { SessionModelPlus, SessionType } from "@/backend/models/sessionModel";
 import { SessionAgendaCreateFromRow } from "@/backend/models/sessionAgendaModel";
 import { SessionAttendanceCreateFromRow } from "@/backend/models/sessionAttendanceModel";
 
+const FOURTEEN_DAYS_MS = 14 * 24 * 60 * 60 * 1000;
+
 export async function fetchAllSessionsSorted(): Promise<SessionModelPlus[]> {
   const sessions = await getAllSessions();
-  return sessions.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  const datedByType = new Map<SessionType, { number: number; ts: number }[]>();
+  let maxDatedTs = 0;
+
+  for (const s of sessions) {
+    if (!s.rawDate) continue;
+    const ts = Date.parse(s.rawDate);
+    if (Number.isNaN(ts)) continue;
+    if (ts > maxDatedTs) maxDatedTs = ts;
+    const list = datedByType.get(s.type) || [];
+    list.push({ number: s.number, ts });
+    datedByType.set(s.type, list);
+  }
+
+  for (const list of datedByType.values()) {
+    list.sort((a, b) => a.number - b.number);
+  }
+
+  const getSortTimestamp = (s: SessionModelPlus): number => {
+    if (s.rawDate) {
+      const ts = Date.parse(s.rawDate);
+      if (!Number.isNaN(ts)) return ts;
+    }
+    const refs = datedByType.get(s.type);
+    if (refs && refs.length > 0) {
+      let best = refs[0];
+      for (const r of refs) {
+        if (Math.abs(r.number - s.number) < Math.abs(best.number - s.number)) {
+          best = r;
+        }
+      }
+      return best.ts + (s.number - best.number) * FOURTEEN_DAYS_MS;
+    }
+    return maxDatedTs + s.number * FOURTEEN_DAYS_MS;
+  };
+
+  return sessions.sort((a, b) => {
+    const diff = getSortTimestamp(b) - getSortTimestamp(a);
+    if (diff !== 0) return diff;
+    return b.number - a.number;
+  });
 }
 
 export async function fetchSessionById(id: string): Promise<SessionModelPlus | null> {

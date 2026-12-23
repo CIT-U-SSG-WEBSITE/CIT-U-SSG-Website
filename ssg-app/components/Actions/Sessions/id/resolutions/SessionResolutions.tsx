@@ -22,7 +22,7 @@ function SessionResolutions({ resolutions } : Props) {
                 <ResolutionCard
                   key={resolution.id}
                   resolution={resolution}
-                  showVotes={true}
+                  showVotes={Boolean(resolution.agree_vote != null || resolution.disagree_vote != null || resolution.abstain_vote != null)}
                 />
               ))}
             </div>
@@ -34,7 +34,7 @@ function SessionResolutions({ resolutions } : Props) {
                 <ResolutionCard
                   key={resolution.id}
                   resolution={resolution}
-                  showVotes={true}
+                  showVotes={Boolean(resolution.agree_vote != null || resolution.disagree_vote != null || resolution.abstain_vote != null)}
                 />
               ))}
             </div>
@@ -46,7 +46,7 @@ function SessionResolutions({ resolutions } : Props) {
                 <ResolutionCard
                   key={resolution.id}
                   resolution={resolution}
-                  showVotes={true}
+                  showVotes={Boolean(resolution.agree_vote != null || resolution.disagree_vote != null || resolution.abstain_vote != null)}
                 />
               ))}
             </div>

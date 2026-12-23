@@ -68,37 +68,39 @@ function SessionAttendance({ session }: Props) {
   
   return (
     <div className="flex flex-col gap-16 w-full">
-      <div className="flex flex-col w-full gap-8">
-        <h2 className="text-2xl font-serif">Attendance Meter</h2>
-        <div className="w-full flex flex-col gap-2">
-          <div className="flex h-fit gap-0 w-full rounded-lg overflow-hidden">
-            {filteredAttendanceCounts.map((attendance, index) => (
-              <div
-                key={index}
-                className={`flex h-fit px-1 md:px-2 py-1 text-sm md:text-base ${colorMap[attendance.type]}`}
-                style={{ width: `${attendance.percentage}%`}}
-              >
-                {attendance.percentage > meterMinPercentToShow ? `${Math.round(attendance.percentage)}%` : '.'}
-              </div>
-            ))}
-          </div>
-          <div className="flex h-fit gap-0 w-full rounded-lg overflow-hidden">
-            {filteredAttendanceCounts.map((attendance, index) => (
-              <div
-                key={index}
-                className={`flex h-fit px-1 text-xs md:text-sm`}
-                style={{ width: `${attendance.percentage}%`}}
-              >
-                {attendance.percentage > labelMinPercentToShow && attendance.type}
-              </div>
-            ))}
+      {representativeCount > 0 && (
+        <div className="flex flex-col w-full gap-8">
+          <h2 className="text-2xl font-serif">Attendance Meter</h2>
+          <div className="w-full flex flex-col gap-2">
+            <div className="flex h-fit gap-0 w-full rounded-lg overflow-hidden">
+              {filteredAttendanceCounts.map((attendance, index) => (
+                <div
+                  key={index}
+                  className={`flex h-fit px-1 md:px-2 py-1 text-sm md:text-base ${colorMap[attendance.type]}`}
+                  style={{ width: `${attendance.percentage}%`}}
+                >
+                  {attendance.percentage > meterMinPercentToShow ? `${Math.round(attendance.percentage)}%` : '.'}
+                </div>
+              ))}
+            </div>
+            <div className="flex h-fit gap-0 w-full rounded-lg overflow-hidden">
+              {filteredAttendanceCounts.map((attendance, index) => (
+                <div
+                  key={index}
+                  className={`flex h-fit px-1 text-xs md:text-sm`}
+                  style={{ width: `${attendance.percentage}%`}}
+                >
+                  {attendance.percentage > labelMinPercentToShow && attendance.type}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
       <div className="flex flex-col w-full gap-4">
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-3 md:gap-4">
-            {session?.attendance ? (
+            {session?.attendance && session.attendance.length > 0 ? (
               session.attendance.map(sessionAttendee => (
                 <SessionAttendanceCard
                   key={sessionAttendee.officer.position + sessionAttendee.officer.lastname}
@@ -108,7 +110,7 @@ function SessionAttendance({ session }: Props) {
             ) : (
               <div className="text-center py-12">
                 <p className="text-lg text-dark-neutral/50 font-sans">
-                  No officers found!
+                  Attendance records for this session have not been published yet.
                 </p>
               </div>
             )}

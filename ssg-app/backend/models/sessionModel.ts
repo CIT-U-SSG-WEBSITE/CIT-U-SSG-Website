@@ -10,7 +10,7 @@ export type SessionModel = {
   type: SessionType;
   number: number;
   livestream?: string | null;
-  date: string;
+  date?: string | null;
   summary?: string | null;
   present?: number | null;
   excused?: number | null;
@@ -23,6 +23,7 @@ export type SessionModel = {
 
 // Plus model that includes navigation attributes and computed fields
 export type SessionModelPlus = SessionModel & {
+  rawDate?: string | null;
   numberOrdinal: string; // e.g. 1st, 2nd, 3rd
   agenda: SessionAgendaModelPlus[];
   attendance: SessionAttendanceModelPlus[];

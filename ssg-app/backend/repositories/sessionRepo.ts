@@ -1,8 +1,8 @@
 // repositories/sessionRepo.ts
 import { supabase } from "@/lib/supabase";
-import { SessionModel, SessionModelPlus, SessionType } from "@/backend/models/sessionModel";
+import { SessionModelPlus, SessionType } from "@/backend/models/sessionModel";
 import { SessionAgendaModel, SessionAgendaModelPlus } from "@/backend/models/sessionAgendaModel";
-import { SessionAttendanceModel, SessionAttendanceModelPlus } from "@/backend/models/sessionAttendanceModel";
+import { SessionAttendanceModelPlus } from "@/backend/models/sessionAttendanceModel";
 import { OfficerModel } from "@/backend/models/officerModel";
 
 export async function getAllSessions(): Promise<SessionModelPlus[]> {
@@ -50,7 +50,7 @@ export async function insertSession(params: {
   number: number;
   type: SessionType;
   summary?: string | null;
-  date: string; // YYYY-MM-DD
+  date?: string | null; // YYYY-MM-DD
   livestream?: string | null;
 }): Promise<SessionModelPlus> {
   const { data, error } = await supabase
@@ -98,8 +98,10 @@ function getOrdinal(n: number): string {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 
-function formatDate(dateString: string): string {
+function formatDate(dateString: string | null | undefined): string | null {
+  if (!dateString) return null;
   const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return null;
   return date.toLocaleDateString("en-US", {
     month: "short",
     day: "2-digit",
@@ -107,15 +109,45 @@ function formatDate(dateString: string): string {
   });
 }
 
-function mapSessionRecordToModel(record: any): SessionModelPlus {
+type RawSessionAgendaRow = SessionAgendaModel;
+
+type RawSessionAttendanceRow = {
+  officer_id: string;
+  session_id: string;
+  attendance: SessionAttendanceModelPlus["attendance"];
+  sequence: string;
+  officers: OfficerModel;
+};
+
+type RawSessionRecord = {
+  id: string;
+  type: SessionType;
+  number: number;
+  livestream?: string | null;
+  date?: string | null;
+  summary?: string | null;
+  present?: number | null;
+  excused?: number | null;
+  late?: number | null;
+  early_leave_ex?: number | null;
+  early_leave_un?: number | null;
+  absent?: number | null;
+  photo?: string | null;
+  session_agenda?: RawSessionAgendaRow[];
+  session_attendance?: RawSessionAttendanceRow[];
+};
+
+function mapSessionRecordToModel(record: RawSessionRecord): SessionModelPlus {
   // Map agenda with session number and type
-  const agenda: SessionAgendaModelPlus[] = (record.session_agenda || []).map((a: any) => ({
-    ...a,
-    session_number: record.number,
-    session_type: record.type,
-  }));
+  const agenda: SessionAgendaModelPlus[] = (record.session_agenda || [])
+    .map((a) => ({
+      ...a,
+      session_number: record.number,
+      session_type: record.type,
+    }))
+    .sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
   // Map attendance with session number, type, and officer
-  const attendance: SessionAttendanceModelPlus[] = (record.session_attendance || []).map((att: any) => ({
+  const attendance: SessionAttendanceModelPlus[] = (record.session_attendance || []).map((att) => ({
     officer_id: att.officer_id,
     session_id: att.session_id,
     attendance: att.attendance,
@@ -130,6 +162,7 @@ function mapSessionRecordToModel(record: any): SessionModelPlus {
     number: record.number,
     numberOrdinal: getOrdinal(record.number),
     livestream: record.livestream,
+    rawDate: record.date || null,
     date: formatDate(record.date),
     summary: record.summary,
     present: record.present,

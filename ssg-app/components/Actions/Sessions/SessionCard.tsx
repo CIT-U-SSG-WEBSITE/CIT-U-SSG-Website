@@ -13,6 +13,11 @@ type Props = {
 }
 
 export default function SessionCard({session}: Props) {
+  const metaParts = [
+    session.present != null ? `${session.present} present` : null,
+    session.date || "42nd Administration",
+  ].filter(Boolean);
+
   return (
     <div className="ssg-card-hover bg-near-white w-full h-fit rounded-3xl shadow-md hover:shadow-lg overflow-hidden flex flex-col md:flex-row items-start md:items-center p-3 md:py-2 md:px-3 gap-4 md:gap-6 shrink-0 !border-none">
       {/* Image as background */}
@@ -20,9 +25,9 @@ export default function SessionCard({session}: Props) {
         className="justify-between w-full md:w-[300px] lg:w-[240px] xl:w-[300px] h-[184px] rounded-xl overflow-hidden flex-shrink-0 bg-cover bg-center"
         style={ session.photo ? { backgroundImage: `url(/api/images?filename=${encodeURIComponent(session.photo)})` } : { backgroundImage: `url('/cover.png')` }}
         aria-label={`${session.type.toLowerCase()} session ${session.number} thumbnail`}>
-        <Link href={`/actions/sessions/${session.id}`} className={`flex flex-col p-4 gap-2 w-full h-full justify-between bg-gradient-to-tr ${session.type === "EMERGENCY" ? "from-maroon via-maroon-light/70" : "from-gold via-gold/70"} to-transparent`}>
+        <Link href={`/actions/sessions/${session.id}`} className={`flex flex-col p-4 gap-2 w-full h-full justify-between bg-gradient-to-tr ${session.type === "EMERGENCY" ? "from-maroon/85 via-maroon/35" : "from-dark-neutral/80 via-gold-dark/35"} to-transparent`}>
           <Image src="/logo.png" alt="SSG logo" className="w-9 h-9 opacity-90 rounded-full select-none" width={40} height={40} />
-          <div className={`flex flex-col w-[180px] font-medium ${session.type === "EMERGENCY" ? "text-gold-light/80" : "text-light-neutral/80"}`}>
+          <div className={`flex flex-col w-[180px] font-medium ${session.type === "EMERGENCY" ? "text-gold-light/95" : "text-light-neutral/95"}`}>
             <span className="w-full text-4xl font-serif select-none">{toOrdinal(session.number).toUpperCase()}</span>
             <span className="w-full text-xl select-none">
             {session.number && session.type &&
@@ -39,10 +44,10 @@ export default function SessionCard({session}: Props) {
             {session.numberOrdinal} {session.type.charAt(0) + session.type.slice(1).toLowerCase()} Session
           </h2>
           <p className="text-sm italic">
-            {session.present} present • {session.date}
+            {metaParts.join(" • ")}
           </p>
           <p className="text-dark-neutral mt-2 line-clamp-2 font-sans">
-            {(session.summary || "").replace(/\\n/g, " ")}
+            {(session.summary || "").replace(/\\n|\r?\n/g, " ")}
           </p>
         </div>
 
