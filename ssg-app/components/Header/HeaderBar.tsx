@@ -48,6 +48,10 @@ const headerLinks : linkGroup[] = [
     title: "Officers",
     links: "/government/officers"
   },
+  {
+    title: "Concerns",
+    links: "/concerns"
+  },
 ];
 
 function subscribeToMobileQuery(callback: () => void) {

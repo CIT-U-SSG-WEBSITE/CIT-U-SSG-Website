@@ -1,12 +1,21 @@
 import React from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FileText } from 'lucide-react';
+import { ArrowRight, ExternalLink, FileText, Mail, MessageSquareHeart } from 'lucide-react';
 import {fetchCommissionById} from "@/backend/controllers/commissionController";
 import {fetchOfficersByCommissionId} from "@/backend/controllers/officerController";
 import MeetTheTeam from "@/components/Government/MeetTheTeam";
 import BackButton from "@/components/ui/BackButton";
+import { Button } from "@/components/ui/Button";
 import {CommissionModel} from "@/backend/models/commissionModel";
 import {OfficerModel} from "@/backend/models/officerModel";
+import {
+  CTC_COMMISSION_ID,
+  CTC_EMAIL,
+  CTC_FACEBOOK_URL,
+  CTC_FORM_URL,
+  CTC_MAILTO_URL,
+} from "@/lib/ctc";
 
 export const revalidate = 300;
 
@@ -51,6 +60,74 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </div>
         <p>{commission.full_description}</p>
       </div>
+
+      {(commission.id === CTC_COMMISSION_ID || commission.initials === "CTC") && (
+        <section className="w-full rounded-3xl bg-maroon_gradient text-light-neutral p-6 sm:p-8 shadow-md flex flex-col gap-5">
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-medium uppercase tracking-widest text-gold-light">
+              Dunggon Ka, Teknoy
+            </span>
+            <h2 className="font-serif text-xl sm:text-2xl font-bold">
+              Submit a Technologian Concern
+            </h2>
+            <p className="text-sm sm:text-base text-light-neutral/85 max-w-[680px]">
+              Fill out the official Microsoft Form, visit our Facebook page, or email{" "}
+              <strong className="font-medium">{CTC_EMAIL}</strong> if you cannot access the form link.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={CTC_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-fit"
+            >
+              <Button variant="secondary" className="w-full sm:w-fit font-semibold">
+                Fill Out Concerns Form
+                <ExternalLink />
+              </Button>
+            </a>
+            <a
+              href={CTC_FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-fit"
+            >
+              <Button
+                variant="outline"
+                className="w-full sm:w-fit border-light-neutral/35 bg-transparent text-light-neutral hover:bg-white/10 hover:text-near-white"
+              >
+                <MessageSquareHeart size={16} />
+                Dunggon Ka, Teknoy
+                <ExternalLink />
+              </Button>
+            </a>
+            <a
+              href={CTC_MAILTO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-fit"
+            >
+              <Button
+                variant="outline"
+                className="w-full sm:w-fit border-light-neutral/35 bg-transparent text-light-neutral hover:bg-white/10 hover:text-near-white"
+              >
+                <Mail size={16} />
+                Email CTC
+              </Button>
+            </a>
+            <Link href="/concerns" className="w-full sm:w-fit">
+              <Button
+                variant="ghost"
+                className="w-full sm:w-fit text-gold-light hover:bg-white/10 hover:text-gold-light"
+              >
+                Concerns Hub
+                <ArrowRight />
+              </Button>
+            </Link>
+          </div>
+        </section>
+      )}
 
       <MeetTheTeam
         officers={officers}
