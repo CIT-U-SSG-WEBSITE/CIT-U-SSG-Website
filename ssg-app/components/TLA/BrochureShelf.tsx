@@ -31,6 +31,22 @@ export default function BrochureShelf() {
   const zoomSpread: TlaBrochureSpread | null =
     zoomPageIndex !== null ? TLA_BROCHURE_SPREADS[zoomPageIndex] ?? null : null;
 
+  const desktopSpreadTitle =
+    isFacingSpread &&
+    TLA_BROCHURE_SPREADS[currentSpread[0]] &&
+    TLA_BROCHURE_SPREADS[currentSpread[1]]
+      ? `${TLA_BROCHURE_SPREADS[currentSpread[0]].title} · ${TLA_BROCHURE_SPREADS[currentSpread[1]].title}`
+      : activePage.title;
+
+  useEffect(() => {
+    if (zoomPageIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [zoomPageIndex]);
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -112,7 +128,7 @@ export default function BrochureShelf() {
         ).padStart(2, "0")} of ${totalPages}`
       : `Page ${String(currentSpread[0] + 1).padStart(2, "0")} of ${totalPages}`;
 
-  const progressPercent = ((activePageIndex + 1) / totalPages) * 100;
+  const progressScale = (activePageIndex + 1) / totalPages;
 
   return (
     <div
@@ -134,7 +150,8 @@ export default function BrochureShelf() {
                 {" "}&bull; View-Only Prospectus
               </span>
               <h3 className="font-serif text-lg sm:text-xl font-bold text-light-neutral break-words">
-                {activePage.title}
+                <span className="md:hidden">{activePage.title}</span>
+                <span className="hidden md:inline">{desktopSpreadTitle}</span>
               </h3>
             </div>
 
@@ -148,11 +165,11 @@ export default function BrochureShelf() {
             </button>
           </div>
 
-          {/* Gold Reading Progress Bar */}
+          {/* Gold Reading Progress Bar (GPU transform scaleX) */}
           <div className="h-1 w-full rounded-full bg-white/15 overflow-hidden">
             <div
-              className="h-full bg-gold transition-[width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
-              style={{ width: `${progressPercent}%` }}
+              className="h-full w-full origin-left bg-gold transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+              style={{ transform: `scaleX(${progressScale})` }}
             />
           </div>
         </div>
@@ -187,7 +204,7 @@ export default function BrochureShelf() {
                   onClick={() => setZoomPageIndex(pageIdx)}
                   onContextMenu={preventSave}
                   aria-label={`Inspect Page ${page.pageNumber}: ${page.title}`}
-                  className={`group relative w-full max-w-[340px] aspect-[361/553] overflow-hidden bg-near-white shadow-2xl cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-transform duration-200 hover:scale-[1.01] ${
+                  className={`group relative w-full max-w-[340px] aspect-[361/553] overflow-hidden bg-near-white shadow-2xl cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:scale-[1.01] motion-reduce:transition-none motion-reduce:transform-none ${
                     isLeftPage
                       ? "rounded-l-lg border-r border-black/15"
                       : isRightPage
@@ -362,7 +379,7 @@ export default function BrochureShelf() {
           onContextMenu={preventSave}
         >
           <div
-            className="relative flex w-full max-w-[780px] flex-col gap-5 rounded-2xl border border-dark-neutral/15 bg-background p-5 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto"
+            className="animate-page-enter relative flex w-full max-w-[780px] flex-col gap-5 rounded-2xl border border-dark-neutral/15 bg-background p-5 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-dark-neutral/10 pb-3">

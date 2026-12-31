@@ -16,7 +16,7 @@ export default function BrochureCoverPreview() {
       aria-label="Read the 10-page TLA Season 14 interactive brochure"
       className="group flex flex-col gap-2.5 w-[160px] sm:w-[176px] shrink-0 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon rounded-lg"
     >
-      <div className="relative w-full aspect-[361/553] overflow-hidden rounded-lg border border-dark-neutral/15 bg-near-white shadow-md transition-[transform,box-shadow,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1 group-hover:shadow-lg group-hover:border-maroon/40 active:scale-[0.98]">
+      <div className="relative w-full aspect-[361/553] overflow-hidden rounded-lg border border-dark-neutral/15 bg-near-white shadow-md transition-[transform,box-shadow,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:-translate-y-1 group-hover:shadow-lg group-hover:border-maroon/40 active:scale-[0.98] motion-reduce:transition-none motion-reduce:transform-none">
         <img
           src="/tla/brochure-cover.png"
           alt="Technologian Leaders Academy Season 14 Official Cover"

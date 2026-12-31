@@ -1,5 +1,8 @@
 // models/resoAuthorModel.ts
 
+import type { OfficerModel } from "@/backend/models/officerModel";
+import type { ResolutionModel } from "@/backend/models/resolutionModel";
+
 /**
  * ResoAuthorModel represents the structure of a resolution_author record.
  * It maps the SQL `resolution_author` table into a TypeScript object.
@@ -13,8 +16,8 @@ export type ResoAuthorModel = {
 
 // Plus model that includes navigation attributes
 export type ResoAuthorModelPlus = ResoAuthorModel & {
-  officer?: any; // OfficerModel when needed
-  resolution?: any; // ResolutionModel when needed
+  officer?: OfficerModel;
+  resolution?: ResolutionModel;
 };
 
 // Type for CSV import - creating resolution authors from rows

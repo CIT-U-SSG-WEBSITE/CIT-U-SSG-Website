@@ -294,14 +294,14 @@ export default async function TlaPage() {
               </div>
 
               <ol className="lg:col-span-9 border-l border-maroon/25 pl-5 sm:pl-8 divide-y divide-dark-neutral/10">
-                {chapter.items.map((item) => (
+                {chapter.items.map((item, idx) => (
                   <li
                     key={`${item.date}-${item.title}`}
                     className="relative py-5 first:pt-1 last:pb-1 flex flex-col gap-1.5 min-w-0"
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute -left-[25px] sm:-left-[37px] top-6 first:top-2 h-2.5 w-2.5 rounded-full bg-maroon ring-4 ring-background"
+                      className={`absolute -left-[25px] sm:-left-[37px] ${idx === 0 ? "top-2" : "top-6"} h-2.5 w-2.5 rounded-full bg-maroon ring-4 ring-background`}
                     />
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                       <span className="font-semibold text-maroon">{item.date}</span>

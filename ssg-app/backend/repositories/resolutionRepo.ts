@@ -2,7 +2,47 @@
 
 import { supabase } from "@/lib/supabase";
 import { ResolutionModel, ResolutionModelPlus } from "@/backend/models/resolutionModel";
-import {OfficerModel} from "@/backend/models/officerModel";
+import { OfficerModel } from "@/backend/models/officerModel";
+import { CommissionModel } from "@/backend/models/commissionModel";
+
+interface ResolutionSessionRef {
+  type?: string;
+  number?: number;
+}
+
+interface ResolutionRow {
+  id: string;
+  series: string;
+  number: number;
+  title: string;
+  body: string;
+  session_id: string;
+  is_adopted: boolean;
+  agree_vote: number | null;
+  disagree_vote: number | null;
+  abstain_vote: number | null;
+  session?: ResolutionSessionRef | ResolutionSessionRef[] | null;
+}
+
+interface ResolutionAuthorOfficerRow {
+  id: string;
+  firstname: string;
+  lastname: string;
+  position: string;
+  photo: string;
+  commission?: CommissionModel | CommissionModel[] | null;
+}
+
+interface ResolutionAuthorRow {
+  resolution_id: string;
+  role: string;
+  officer?: ResolutionAuthorOfficerRow | ResolutionAuthorOfficerRow[] | null;
+}
+
+function unwrapSingle<T>(value: T | T[] | null | undefined): T | undefined {
+  if (!value) return undefined;
+  return Array.isArray(value) ? value[0] : value;
+}
 
 /**
  * REPOSITORIES directly talk to the database.
@@ -46,7 +86,10 @@ export async function insertResolutionsBulk(rows: Array<{
     .insert(rows)
     .select("id, title");
   if (error) throw new Error(error.message);
-  return (data || []).map((r: any) => ({ id: r.id, title: r.title }));
+  return ((data || []) as Array<{ id: string; title: string }>).map((r) => ({
+    id: r.id,
+    title: r.title,
+  }));
 }
 
 // Helper to fetch authors and co-authors for a set of resolution IDs
@@ -81,20 +124,34 @@ async function fetchAuthorsForResolutions(resolutionIds: string[]): Promise<{
   if (authorError) throw new Error(authorError.message);
   const authorMap: Record<string, OfficerModel[]> = {};
   const coAuthorMap: Record<string, OfficerModel[]> = {};
-  (authors || []).forEach((row: any) => {
-    if (!row.officer) return;
+  ((authors || []) as ResolutionAuthorRow[]).forEach((row) => {
+    const rawOfficer = unwrapSingle(row.officer);
+    if (!rawOfficer) return;
+    const officer: OfficerModel = {
+      id: rawOfficer.id,
+      firstname: rawOfficer.firstname,
+      lastname: rawOfficer.lastname,
+      position: rawOfficer.position,
+      photo: rawOfficer.photo,
+      commission: unwrapSingle(rawOfficer.commission) as CommissionModel,
+    };
     if (row.role === "AUTHOR") {
       if (!authorMap[row.resolution_id]) authorMap[row.resolution_id] = [];
-      authorMap[row.resolution_id].push(row.officer);
+      authorMap[row.resolution_id].push(officer);
     } else if (row.role === "CO-AUTHOR") {
       if (!coAuthorMap[row.resolution_id]) coAuthorMap[row.resolution_id] = [];
-      coAuthorMap[row.resolution_id].push(row.officer);
+      coAuthorMap[row.resolution_id].push(officer);
     }
   });
   return { authorMap, coAuthorMap };
 }
 
-function mapResolution(res: any, authorMap: Record<string, OfficerModel[]>, coAuthorMap: Record<string, OfficerModel[]>): ResolutionModelPlus {
+function mapResolution(
+  res: ResolutionRow,
+  authorMap: Record<string, OfficerModel[]>,
+  coAuthorMap: Record<string, OfficerModel[]>
+): ResolutionModelPlus {
+  const session = unwrapSingle(res.session);
   return {
     id: res.id,
     series: res.series,
@@ -103,13 +160,13 @@ function mapResolution(res: any, authorMap: Record<string, OfficerModel[]>, coAu
     body: res.body,
     session_id: res.session_id,
     is_adopted: res.is_adopted,
-    agree_vote: res.agree_vote,
-    disagree_vote: res.disagree_vote,
-    abstain_vote: res.abstain_vote,
+    agree_vote: res.agree_vote ?? 0,
+    disagree_vote: res.disagree_vote ?? 0,
+    abstain_vote: res.abstain_vote ?? 0,
     author: (authorMap[res.id] && authorMap[res.id][0]) || null,
     co_authors: coAuthorMap[res.id] || [],
-    session_type: res.session?.type,
-    session_number: res.session?.number
+    session_type: session?.type,
+    session_number: session?.number,
   };
 }
 
@@ -134,9 +191,10 @@ export async function getAllResolutions(): Promise<ResolutionModelPlus[]> {
     `).not("number", "is", null);
   
   if (error) throw new Error(error.message);
-  const resolutionIds = (data || []).map((r: any) => r.id);
+  const typedRows = (data || []) as ResolutionRow[];
+  const resolutionIds = typedRows.map((r) => r.id);
   const { authorMap, coAuthorMap } = await fetchAuthorsForResolutions(resolutionIds);
-  return (data || []).map((res: any) => mapResolution(res, authorMap, coAuthorMap));
+  return typedRows.map((res) => mapResolution(res, authorMap, coAuthorMap));
 }
 
 export async function getResolutionsBySessionId(sessionId: string): Promise<ResolutionModelPlus[]> {
@@ -161,9 +219,10 @@ export async function getResolutionsBySessionId(sessionId: string): Promise<Reso
     .eq("session_id", sessionId);
   if (resError) throw new Error(resError.message);
   if (!resolutions || resolutions.length === 0) return [];
-  const resolutionIds = resolutions.map((r: any) => r.id);
+  const typedRows = resolutions as ResolutionRow[];
+  const resolutionIds = typedRows.map((r) => r.id);
   const { authorMap, coAuthorMap } = await fetchAuthorsForResolutions(resolutionIds);
-  return (resolutions || []).map((res: any) => mapResolution(res, authorMap, coAuthorMap));
+  return typedRows.map((res) => mapResolution(res, authorMap, coAuthorMap));
 }
 
 export async function getResolutionById(resolutionId: string): Promise<ResolutionModelPlus | null> {

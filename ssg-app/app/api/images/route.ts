@@ -61,7 +61,10 @@ export async function GET(req: NextRequest) {
 
   let imageResponse: Response;
   try {
-    imageResponse = await fetch(imageUrl, { redirect: "error" });
+    imageResponse = await fetch(imageUrl, {
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    });
   } catch {
     return new NextResponse("Upstream fetch failed", { status: 502 });
   }

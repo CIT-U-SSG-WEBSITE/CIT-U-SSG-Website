@@ -10,17 +10,27 @@ import { CommissionModel } from "@/backend/models/commissionModel";
 
 export const CURRENT_ADMINISTRATION = "42nd";
 
-function mapOfficerRow(officer: any): OfficerModel {
+interface OfficerRow {
+  id: string;
+  firstname: string;
+  lastname: string;
+  position: string;
+  photo: string;
+  commission?: CommissionModel | CommissionModel[] | null;
+}
+
+function mapOfficerRow(officer: OfficerRow): OfficerModel {
+  const commission = (Array.isArray(officer.commission)
+    ? officer.commission[0]
+    : officer.commission) as CommissionModel;
+
   return {
     id: officer.id,
     firstname: officer.firstname,
     lastname: officer.lastname,
     position: officer.position,
     photo: officer.photo,
-    commission:
-      officer.commission && Array.isArray(officer.commission)
-        ? (officer.commission[0] as CommissionModel)
-        : (officer.commission as CommissionModel),
+    commission,
   };
 }
 
