@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { requireAdminUser } from "@/lib/admin-auth-server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { CURRENT_ADMINISTRATION } from "@/backend/repositories/officerRepo";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
+  await requireAdminUser();
   const [officersRes, sessionsRes, resolutionsRes, eoRes] = await Promise.all([
     supabaseAdmin.from("officers").select("*", { count: "exact", head: true }).eq("administration", CURRENT_ADMINISTRATION),
     supabaseAdmin.from("session").select("*", { count: "exact", head: true }),

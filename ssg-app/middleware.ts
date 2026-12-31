@@ -39,22 +39,28 @@ export async function middleware(request: NextRequest) {
   const isLoginPage = pathname === "/admin/login";
   const authorized = isAdminUser(user);
 
+  const copyCookiesToRedirect = (redirectRes: NextResponse) => {
+    response.cookies.getAll().forEach((cookie) => {
+      redirectRes.cookies.set(cookie);
+    });
+    redirectRes.headers.set("Cache-Control", "private, no-store, max-age=0");
+    return redirectRes;
+  };
+
   // Not logged in or not an authorized admin → redirect to login
   if (isAdminPath && !isLoginPage && !authorized) {
     const loginUrl = new URL("/admin/login", request.url);
     if (user) {
       loginUrl.searchParams.set("error", "unauthorized");
     }
-    const redirectRes = NextResponse.redirect(loginUrl);
-    redirectRes.headers.set("Cache-Control", "private, no-store, max-age=0");
-    return redirectRes;
+    return copyCookiesToRedirect(NextResponse.redirect(loginUrl));
   }
 
   // Already logged in as authorized admin + trying to access login → redirect to dashboard
   if (isLoginPage && authorized) {
-    const redirectRes = NextResponse.redirect(new URL("/admin", request.url));
-    redirectRes.headers.set("Cache-Control", "private, no-store, max-age=0");
-    return redirectRes;
+    return copyCookiesToRedirect(
+      NextResponse.redirect(new URL("/admin", request.url))
+    );
   }
 
   response.headers.set("Cache-Control", "private, no-store, max-age=0");

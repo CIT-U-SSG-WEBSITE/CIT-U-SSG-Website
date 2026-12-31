@@ -1,10 +1,8 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { redirect } from "next/navigation";
 import { logoutAdmin } from "@/app/admin/actions/auth";
-import { createSupabaseServerClient } from "@/lib/supabase-server";
-import { isAdminUser } from "@/lib/admin-auth";
+import { requireAdminUser } from "@/lib/admin-auth-server";
 import {
   Users,
   FileText,
@@ -21,14 +19,7 @@ const navLinks = [
 export default async function AdminDashboardLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!isAdminUser(user)) {
-    redirect("/admin/login");
-  }
+  await requireAdminUser();
 
   return (
     <div className="flex min-h-screen bg-background">

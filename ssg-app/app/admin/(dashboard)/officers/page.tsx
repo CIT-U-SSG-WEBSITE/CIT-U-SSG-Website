@@ -1,4 +1,10 @@
-export default function AdminOfficersPage() {
+import { requireAdminUser } from "@/lib/admin-auth-server";
+
+export const dynamic = "force-dynamic";
+
+export default async function AdminOfficersPage() {
+  await requireAdminUser();
+
   return (
     <div className="flex flex-col gap-3 max-w-2xl">
       <h1 className="font-serif text-3xl font-bold text-dark-neutral">
