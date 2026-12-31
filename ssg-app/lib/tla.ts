@@ -4,7 +4,6 @@ export const TLA_SEASON = "Season 14";
 export const TLA_ACADEMIC_YEAR = "A.Y. 2026–2027";
 
 export const TLA_FACEBOOK_URL = "https://www.facebook.com/TechnologianLeadersAcademy";
-export const TLA_BROCHURE_URL = "https://canva.link/6jjjyffp4wvgk1d";
 export const TLA_EMAIL_OFFICIAL = "tla@cit.edu";
 export const TLA_EMAIL_SEASON14 = "season14tla@gmail.com";
 
@@ -214,5 +213,33 @@ export const TLA_BROCHURE_SPREADS: TlaBrochureSpread[] = [
     title: "Timeline of Activities",
     caption:
       "Full academic-year schedule from October 2026 recruitment through May 2027 graduation.",
+  },
+  {
+    src: "/tla/brochure-page-07.png",
+    pageNumber: 7,
+    title: "Ignition, TetraMap & Team Dynamics",
+    caption:
+      "Core Events & Programs Part 1 — MOA Signing and Orientation, Module 1 (TetraMap), and Module 2 (Team Dynamics).",
+  },
+  {
+    src: "/tla/brochure-page-08.png",
+    pageNumber: 8,
+    title: "Public Speaking & Sustainability Talks",
+    caption:
+      "Core Events & Programs Part 2 — Module 3 (Principles of Public Speaking) and Module 4 (Sustainability Talks).",
+  },
+  {
+    src: "/tla/brochure-page-09.png",
+    pageNumber: 9,
+    title: "Project Management, Kumustahan & Defense",
+    caption:
+      "Core Events & Programs Part 3 — Module 5 (Project Management), Micro-Module (Kumustahan), and Module 6 (Project Defense).",
+  },
+  {
+    src: "/tla/brochure-page-10.png",
+    pageNumber: 10,
+    title: "Implementation & Graduation",
+    caption:
+      "Core Events & Programs Part 4 — Project Implementation, Graduation Ceremony, and Season Graduates.",
   },
 ];

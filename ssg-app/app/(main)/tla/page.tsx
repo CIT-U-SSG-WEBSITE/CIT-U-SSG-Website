@@ -11,7 +11,6 @@ import {
   CIA_COMMISSION_ID,
   TLA_ABOUT,
   TLA_ACADEMIC_YEAR,
-  TLA_BROCHURE_URL,
   TLA_EMAIL_OFFICIAL,
   TLA_EMAIL_SEASON14,
   TLA_FACEBOOK_URL,
@@ -154,7 +153,28 @@ export default async function TlaPage() {
         </aside>
       </section>
 
-      {/* 3. Vision, Mission & Goals (Brochure Page 3-Inspired Typographic Ledger) */}
+      {/* 3. Official Season 14 Brochure — Interactive Magazine Spread Reader */}
+      <section
+        id="brochure"
+        className="scroll-mt-28 w-full max-w-[1320px] mx-auto px-4 md:px-10 lg:px-16 flex flex-col gap-6 border-t border-dark-neutral/15 pt-12"
+      >
+        <div className="flex flex-col gap-1.5 max-w-[720px] min-w-0">
+          <span className="text-xs font-semibold uppercase tracking-widest text-maroon">
+            Official Prospectus &bull; Pages 01–10
+          </span>
+          <h2 className="font-serif text-2xl sm:text-3xl font-medium leading-[120%] text-dark-neutral">
+            Season 14 Interactive Brochure
+          </h2>
+          <p className="text-sm sm:text-base text-dark-neutral/75">
+            Flip through all 10 pages of the Season 14 brochure right here. Click any facing page
+            to inspect it larger in view-only mode.
+          </p>
+        </div>
+
+        <BrochureShelf />
+      </section>
+
+      {/* 4. Vision, Mission & Goals (Brochure Page 3-Inspired Typographic Ledger) */}
       <section className="w-full max-w-[1320px] mx-auto px-4 md:px-10 lg:px-16 flex flex-col gap-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           <div className="border-t-2 border-maroon pt-5 flex flex-col gap-3 min-w-0">
@@ -240,7 +260,7 @@ export default async function TlaPage() {
         </div>
       </section>
 
-      {/* 5. Unified Season 14 Roadmap (Brochure Page 6-Inspired Prospectus Rail) */}
+      {/* 6. Unified Season 14 Roadmap (Brochure Page 6-Inspired Prospectus Rail) */}
       <section className="w-full max-w-[1320px] mx-auto px-4 md:px-10 lg:px-16 flex flex-col gap-10">
         <div className="flex flex-col gap-2 max-w-[720px]">
           <span className="text-xs font-semibold uppercase tracking-widest text-maroon">
@@ -302,37 +322,6 @@ export default async function TlaPage() {
             </div>
           ))}
         </div>
-      </section>
-
-      {/* 6. Official Season 14 Prospectus Shelf */}
-      <section className="w-full max-w-[1320px] mx-auto px-4 md:px-10 lg:px-16 flex flex-col gap-8 border-t border-dark-neutral/15 pt-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="flex flex-col gap-1.5 min-w-0">
-            <span className="text-xs font-semibold uppercase tracking-widest text-maroon">
-              Official Brochure
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium leading-[120%] text-dark-neutral">
-              Season 14 Prospectus Spreads
-            </h2>
-            <p className="text-sm sm:text-base text-dark-neutral/75">
-              Select any page below to inspect the official brochure spread in detail.
-            </p>
-          </div>
-
-          <a
-            href={TLA_BROCHURE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-fit shrink-0"
-          >
-            <Button variant="outline" className="gap-2">
-              <span>View Full Brochure</span>
-              <ExternalLink size={15} />
-            </Button>
-          </a>
-        </div>
-
-        <BrochureShelf />
       </section>
 
       {/* 7. TLA Leadership Team */}

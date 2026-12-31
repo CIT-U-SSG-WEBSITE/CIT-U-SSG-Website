@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import BrochureCoverPreview from "@/components/TLA/BrochureCoverPreview";
 import {
   TLA_ACADEMIC_YEAR,
   TLA_FACEBOOK_URL,
@@ -46,45 +47,49 @@ export default function TechnologianLeadersAcademy() {
 
       {/* Asymmetric Editorial Prospectus Split */}
       <div className="border-t border-dark-neutral/15 pt-8 md:pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Left: Overview & Provenance */}
-        <div className="lg:col-span-7 flex flex-col gap-5 min-w-0">
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-gold-dark">
-              Theme: {TLA_THEME.title}
-            </span>
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-dark-neutral leading-snug break-words">
-              A one-year leadership and character formation academy for Technologians.
-            </h3>
-          </div>
+        {/* Left: Overview, Provenance & Subtle Cover Preview */}
+        <div className="lg:col-span-7 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start min-w-0">
+          <BrochureCoverPreview />
 
-          <p className="text-sm sm:text-base text-dark-neutral/80 leading-relaxed">
-            Inspired by the Ramon Aboitiz Foundation Inc. (RAFI) Young Minds Academy Program,
-            TLA guides student fellows from orientation and six formation modules through project
-            defense, community implementation, and graduation — inspiring partner student leadership
-            academies across Cebu.
-          </p>
+          <div className="flex flex-col gap-4 min-w-0">
+            <div className="flex flex-col gap-2">
+              <span className="text-xs font-semibold uppercase tracking-widest text-gold-dark">
+                Theme: {TLA_THEME.title}
+              </span>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-dark-neutral leading-snug break-words">
+                A one-year leadership and character formation academy for Technologians.
+              </h3>
+            </div>
 
-          <p className="text-sm sm:text-base text-dark-neutral/80 leading-relaxed">
-            {TLA_THEME.description}
-          </p>
+            <p className="text-sm sm:text-base text-dark-neutral/80 leading-relaxed">
+              Inspired by the Ramon Aboitiz Foundation Inc. (RAFI) Young Minds Academy Program,
+              TLA guides student fellows from orientation and six formation modules through project
+              defense, community implementation, and graduation — inspiring partner student leadership
+              academies across Cebu.
+            </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Link href="/tla" className="group w-fit">
-              <Button variant="ghost" className="!px-0 text-maroon hover:text-maroon-light">
-                Read Full Prospectus
-                <ArrowRight className="transition-transform duration-150 group-hover:translate-x-1" />
-              </Button>
-            </Link>
-            <span aria-hidden="true" className="text-dark-neutral/25">|</span>
-            <a
-              href={TLA_FACEBOOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-dark-neutral/80 transition-colors hover:text-maroon active:scale-[0.97]"
-            >
-              <span>TLA Facebook Page</span>
-              <ExternalLink size={14} />
-            </a>
+            <p className="text-sm sm:text-base text-dark-neutral/80 leading-relaxed">
+              {TLA_THEME.description}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <Link href="/tla" className="group w-fit">
+                <Button variant="ghost" className="!px-0 text-maroon hover:text-maroon-light">
+                  Read Full Prospectus
+                  <ArrowRight className="transition-transform duration-150 group-hover:translate-x-1" />
+                </Button>
+              </Link>
+              <span aria-hidden="true" className="text-dark-neutral/25">|</span>
+              <a
+                href={TLA_FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-dark-neutral/80 transition-colors hover:text-maroon active:scale-[0.97]"
+              >
+                <span>TLA Facebook Page</span>
+                <ExternalLink size={14} />
+              </a>
+            </div>
           </div>
         </div>
 
