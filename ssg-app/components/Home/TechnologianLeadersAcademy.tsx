@@ -37,8 +37,8 @@ export default function TechnologianLeadersAcademy() {
           </p>
         </div>
 
-        <Link href="/tla" className="w-fit shrink-0">
-          <Button variant="default" className="w-fit">
+        <Link href="/tla" className="w-full sm:w-fit shrink-0">
+          <Button variant="default" className="w-full sm:w-fit min-h-[44px]">
             Explore Season 14
             <ArrowRight />
           </Button>
@@ -72,19 +72,19 @@ export default function TechnologianLeadersAcademy() {
               {TLA_THEME.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
               <Link href="/tla" className="group w-fit">
-                <Button variant="ghost" className="!px-0 text-maroon hover:text-maroon-light">
+                <Button variant="ghost" className="!px-0 min-h-[44px] text-maroon hover:text-maroon-light">
                   Read Full Prospectus
                   <ArrowRight className="transition-transform duration-150 group-hover:translate-x-1" />
                 </Button>
               </Link>
-              <span aria-hidden="true" className="text-dark-neutral/25">|</span>
+              <span aria-hidden="true" className="hidden sm:inline text-dark-neutral/25">|</span>
               <a
                 href={TLA_FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-dark-neutral/80 transition-colors hover:text-maroon active:scale-[0.97]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-dark-neutral/80 transition-colors hover:text-maroon active:scale-[0.97] touch-manipulation"
               >
                 <span>TLA Facebook Page</span>
                 <ExternalLink size={14} />

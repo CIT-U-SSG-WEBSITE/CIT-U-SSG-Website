@@ -15,7 +15,7 @@ const BOOK_SPREADS: number[][] = [[0], [1, 2], [3, 4], [5, 6], [7, 8], [9]];
 export default function BrochureShelf() {
   const [activePageIndex, setActivePageIndex] = useState(0);
   const [zoomPageIndex, setZoomPageIndex] = useState<number | null>(null);
-  const touchStartX = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const readerRef = useRef<HTMLDivElement | null>(null);
 
   const totalPages = TLA_BROCHURE_SPREADS.length;
@@ -100,21 +100,49 @@ export default function BrochureShelf() {
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = e.touches[0]?.clientX ?? null;
+    const touch = e.touches[0];
+    touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
   };
 
-  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStartX.current === null) return;
-    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-    const deltaX = endX - touchStartX.current;
-    touchStartX.current = null;
+  const handleStageTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStart.current) return;
+    const touch = e.changedTouches[0];
+    if (!touch) {
+      touchStart.current = null;
+      return;
+    }
+    const deltaX = touch.clientX - touchStart.current.x;
+    const deltaY = touch.clientY - touchStart.current.y;
+    touchStart.current = null;
 
-    if (Math.abs(deltaX) < 40) return;
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) {
+      return;
+    }
     if (deltaX < 0) {
       goToPage(activePageIndex + 1);
     } else {
       goToPage(activePageIndex - 1);
     }
+  };
+
+  const handleModalTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStart.current) return;
+    const touch = e.changedTouches[0];
+    if (!touch) {
+      touchStart.current = null;
+      return;
+    }
+    const deltaX = touch.clientX - touchStart.current.x;
+    const deltaY = touch.clientY - touchStart.current.y;
+    touchStart.current = null;
+
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) {
+      return;
+    }
+    setZoomPageIndex((prev) => {
+      if (prev === null) return null;
+      return deltaX < 0 ? (prev + 1) % totalPages : (prev - 1 + totalPages) % totalPages;
+    });
   };
 
   const preventSave = (e: React.MouseEvent) => {
@@ -158,7 +186,7 @@ export default function BrochureShelf() {
             <button
               type="button"
               onClick={() => setZoomPageIndex(activePageIndex)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-light-neutral/25 bg-white/10 px-3.5 py-2 text-xs sm:text-sm font-medium text-light-neutral transition-colors hover:bg-white/20 active:scale-[0.97]"
+              className="inline-flex w-full sm:w-auto min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-md border border-light-neutral/25 bg-white/10 px-3.5 py-2 text-xs sm:text-sm font-medium text-light-neutral transition-colors hover:bg-white/20 active:scale-[0.97] touch-manipulation"
             >
               <Maximize2 size={14} />
               <span>Inspect Page</span>
@@ -260,16 +288,16 @@ export default function BrochureShelf() {
 
         {/* Mobile Single-Page Swipeable Stage (< md) */}
         <div
-          className="flex md:hidden flex-col items-center gap-4"
+          className="flex md:hidden flex-col items-center gap-4 touch-pan-y"
           onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
+          onTouchEnd={handleStageTouchEnd}
         >
           <button
             type="button"
             onClick={() => setZoomPageIndex(activePageIndex)}
             onContextMenu={preventSave}
             aria-label={`Inspect Page ${activePage.pageNumber}: ${activePage.title}`}
-            className="relative w-full max-w-[300px] aspect-[361/553] overflow-hidden rounded-lg bg-near-white shadow-2xl cursor-zoom-in"
+            className="relative w-full max-w-[300px] aspect-[361/553] overflow-hidden rounded-lg bg-near-white shadow-2xl cursor-zoom-in touch-manipulation"
           >
             <img
               src={activePage.src}
@@ -285,27 +313,27 @@ export default function BrochureShelf() {
             </span>
           </button>
 
-          <div className="flex items-center justify-between w-full max-w-[300px] gap-3">
+          <div className="flex items-center justify-between w-full max-w-[300px] gap-2">
             <button
               type="button"
               onClick={() => goToPage(activePageIndex - 1)}
               disabled={activePageIndex === 0}
               aria-label="Previous page"
-              className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-light-neutral/25 bg-black/15 px-3 py-2 text-xs font-medium text-light-neutral disabled:opacity-30"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-md border border-light-neutral/25 bg-black/15 px-4 py-2.5 text-sm font-medium text-light-neutral transition-transform active:scale-[0.97] disabled:opacity-30 touch-manipulation"
             >
-              <ChevronLeft size={15} />
+              <ChevronLeft size={16} />
               <span>Prev</span>
             </button>
-            <span className="text-xs text-light-neutral/80">Swipe or tap arrows</span>
+            <span className="text-xs text-light-neutral/80 text-center">Swipe or tap</span>
             <button
               type="button"
               onClick={() => goToPage(activePageIndex + 1)}
               disabled={activePageIndex === totalPages - 1}
               aria-label="Next page"
-              className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-light-neutral/25 bg-black/15 px-3 py-2 text-xs font-medium text-light-neutral disabled:opacity-30"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-md border border-light-neutral/25 bg-black/15 px-4 py-2.5 text-sm font-medium text-light-neutral transition-transform active:scale-[0.97] disabled:opacity-30 touch-manipulation"
             >
               <span>Next</span>
-              <ChevronRight size={15} />
+              <ChevronRight size={16} />
             </button>
           </div>
         </div>
@@ -318,11 +346,12 @@ export default function BrochureShelf() {
 
       {/* Clickable 10-Page Thumbnail Rail */}
       <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between text-xs text-dark-neutral/65">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs text-dark-neutral/65">
           <span className="font-semibold uppercase tracking-wider">
             Jump to Any Page (01–10)
           </span>
-          <span>Click a page on the stage above to enlarge</span>
+          <span className="md:hidden">Tap a page above to enlarge</span>
+          <span className="hidden md:inline">Click a page on the stage above to enlarge</span>
         </div>
 
         <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-2.5">
@@ -338,7 +367,7 @@ export default function BrochureShelf() {
                 onContextMenu={preventSave}
                 aria-label={`Go to Page ${spread.pageNumber}: ${spread.title}`}
                 aria-current={isSelected ? "page" : undefined}
-                className={`group flex flex-col gap-1 text-left cursor-pointer rounded-md p-1 transition-[border-color,background-color,transform] duration-150 active:scale-[0.97] ${
+                className={`group flex flex-col gap-1 text-left cursor-pointer rounded-md p-1.5 transition-[border-color,background-color,transform] duration-150 active:scale-[0.97] touch-manipulation ${
                   isSelected
                     ? "bg-maroon/10 ring-2 ring-maroon"
                     : isInDesktopSpread
@@ -356,7 +385,7 @@ export default function BrochureShelf() {
                   />
                 </div>
                 <span
-                  className={`text-[10px] font-semibold text-center ${
+                  className={`text-[11px] font-semibold text-center ${
                     isSelected ? "text-maroon" : "text-dark-neutral/70"
                   }`}
                 >
@@ -374,12 +403,12 @@ export default function BrochureShelf() {
           role="dialog"
           aria-modal="true"
           aria-label={`Page ${zoomSpread.pageNumber}: ${zoomSpread.title} — TLA Season 14 Brochure`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-dark-neutral/85 p-4 sm:p-6 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-dark-neutral/85 p-3 sm:p-6 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-[2px]"
           onClick={() => setZoomPageIndex(null)}
           onContextMenu={preventSave}
         >
           <div
-            className="animate-page-enter relative flex w-full max-w-[780px] flex-col gap-5 rounded-2xl border border-dark-neutral/15 bg-background p-5 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto"
+            className="animate-page-enter relative flex w-full max-w-[780px] flex-col gap-4 sm:gap-5 rounded-2xl border border-dark-neutral/15 bg-background p-3.5 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-dark-neutral/10 pb-3">
@@ -396,14 +425,18 @@ export default function BrochureShelf() {
                 type="button"
                 onClick={() => setZoomPageIndex(null)}
                 aria-label="Close brochure preview"
-                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-dark-neutral/15 text-dark-neutral transition-colors hover:border-maroon hover:text-maroon"
+                className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-dark-neutral/15 text-dark-neutral transition-colors hover:border-maroon hover:text-maroon touch-manipulation"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-              <div className="md:col-span-7 flex justify-center bg-near-white rounded-xl p-3 border border-dark-neutral/10">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-center">
+              <div
+                className="md:col-span-7 flex justify-center bg-near-white rounded-xl p-2.5 sm:p-3 border border-dark-neutral/10 touch-pan-y"
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleModalTouchEnd}
+              >
                 <img
                   src={zoomSpread.src}
                   alt={`TLA Season 14 Brochure — Page ${zoomSpread.pageNumber}: ${zoomSpread.title}`}
@@ -412,7 +445,7 @@ export default function BrochureShelf() {
                 />
               </div>
 
-              <div className="md:col-span-5 flex flex-col justify-between gap-6 h-full">
+              <div className="md:col-span-5 flex flex-col justify-between gap-4 sm:gap-6 h-full">
                 <div className="flex flex-col gap-3">
                   <div className="w-10 h-0.5 bg-gold" />
                   <p className="text-sm sm:text-base text-dark-neutral/85 leading-relaxed">
@@ -420,7 +453,7 @@ export default function BrochureShelf() {
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-dark-neutral/10">
+                <div className="flex items-center justify-between gap-2.5 pt-3 border-t border-dark-neutral/10">
                   <button
                     type="button"
                     onClick={() =>
@@ -428,10 +461,10 @@ export default function BrochureShelf() {
                         prev === null ? null : (prev - 1 + totalPages) % totalPages
                       )
                     }
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-dark-neutral/15 bg-near-white px-3.5 py-2 text-xs font-semibold text-dark-neutral transition-colors hover:border-maroon/40 hover:text-maroon active:scale-[0.97]"
+                    className="flex-1 md:flex-none inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-md border border-dark-neutral/15 bg-near-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-dark-neutral transition-colors hover:border-maroon/40 hover:text-maroon active:scale-[0.97] touch-manipulation"
                   >
-                    <ChevronLeft size={15} />
-                    <span>Previous Page</span>
+                    <ChevronLeft size={16} />
+                    <span>Previous</span>
                   </button>
                   <button
                     type="button"
@@ -440,10 +473,10 @@ export default function BrochureShelf() {
                         prev === null ? null : (prev + 1) % totalPages
                       )
                     }
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-dark-neutral/15 bg-near-white px-3.5 py-2 text-xs font-semibold text-dark-neutral transition-colors hover:border-maroon/40 hover:text-maroon active:scale-[0.97]"
+                    className="flex-1 md:flex-none inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-md border border-dark-neutral/15 bg-near-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-dark-neutral transition-colors hover:border-maroon/40 hover:text-maroon active:scale-[0.97] touch-manipulation"
                   >
-                    <span>Next Page</span>
-                    <ChevronRight size={15} />
+                    <span>Next</span>
+                    <ChevronRight size={16} />
                   </button>
                 </div>
               </div>

@@ -38,8 +38,8 @@ export default function TechnologianConcerns() {
           </p>
         </div>
 
-        <Link href="/concerns" className="w-fit shrink-0">
-          <Button variant="default" className="w-fit">
+        <Link href="/concerns" className="w-full sm:w-fit shrink-0">
+          <Button variant="default" className="w-full sm:w-fit min-h-[44px]">
             About &amp; All Channels
             <ArrowRight />
           </Button>
@@ -96,9 +96,9 @@ export default function TechnologianConcerns() {
             href={CTC_FACEBOOK_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-fit"
+            className="w-full sm:w-fit"
           >
-            <Button variant="outline" className="w-fit">
+            <Button variant="outline" className="w-full sm:w-fit min-h-[44px]">
               Visit Dunggon Ka, Teknoy
               <ExternalLink />
             </Button>
@@ -125,14 +125,14 @@ export default function TechnologianConcerns() {
               href={CTC_MAILTO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-fit"
+              className="flex-1 sm:flex-none sm:w-fit"
             >
-              <Button variant="outline" className="w-fit">
+              <Button variant="outline" className="w-full sm:w-fit min-h-[42px]">
                 <Mail size={16} />
                 Email CTC
               </Button>
             </a>
-            <CopyEmailButton />
+            <CopyEmailButton className="flex-1 sm:flex-none min-h-[42px]" />
           </div>
         </div>
       </div>

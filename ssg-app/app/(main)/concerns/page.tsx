@@ -55,10 +55,10 @@ const processSteps = [
 
 export default function TechnologianConcernsPage() {
   return (
-    <div className="w-full h-fit flex flex-col gap-14 md:gap-20 pb-20 md:pb-28">
+    <div className="w-full h-fit flex flex-col gap-10 sm:gap-14 md:gap-20 pb-16 md:pb-28">
       {/* 1. Full-Bleed Architectural Masthead + Primary Form CTA */}
       <header className="w-full bg-maroon_gradient text-light-neutral">
-        <div className="w-full max-w-[1320px] mx-auto px-4 md:px-10 lg:px-16 py-10 sm:py-14 md:py-16 flex flex-col gap-6">
+        <div className="w-full max-w-[1320px] mx-auto px-4 md:px-10 lg:px-16 py-8 sm:py-14 md:py-16 flex flex-col gap-6">
           <Link
             href="/"
             className="inline-flex w-fit items-center gap-2 text-xs sm:text-sm font-medium text-light-neutral/80 transition-colors hover:text-gold-light"
@@ -134,9 +134,9 @@ export default function TechnologianConcernsPage() {
               href={CTC_FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-fit"
+              className="w-full sm:w-fit"
             >
-              <Button variant="outline" className="w-fit">
+              <Button variant="outline" className="w-full sm:w-fit min-h-[44px]">
                 Go to Facebook Page
                 <ExternalLink />
               </Button>
@@ -163,14 +163,14 @@ export default function TechnologianConcernsPage() {
                 href={CTC_MAILTO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-fit"
+                className="flex-1 sm:flex-none sm:w-fit"
               >
-                <Button variant="outline" className="w-fit">
+                <Button variant="outline" className="w-full sm:w-fit min-h-[42px]">
                   <Mail size={16} />
-                  Email {CTC_EMAIL}
+                  <span>Email CTC</span>
                 </Button>
               </a>
-              <CopyEmailButton />
+              <CopyEmailButton className="flex-1 sm:flex-none min-h-[42px]" />
             </div>
           </div>
         </div>
@@ -233,9 +233,9 @@ export default function TechnologianConcernsPage() {
 
           <Link
             href={`/government/commissions/legislative/${CTC_COMMISSION_ID}`}
-            className="w-fit shrink-0"
+            className="w-full sm:w-fit shrink-0"
           >
-            <Button variant="default" className="w-fit">
+            <Button variant="default" className="w-full sm:w-fit min-h-[44px]">
               <Users size={16} />
               Meet the CTC Officers
               <ArrowRight />

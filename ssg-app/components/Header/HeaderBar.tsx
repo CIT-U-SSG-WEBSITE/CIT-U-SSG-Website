@@ -59,13 +59,13 @@ const headerLinks : linkGroup[] = [
 ];
 
 function subscribeToMobileQuery(callback: () => void) {
-  const mediaQuery = window.matchMedia("(max-width: 640px)");
+  const mediaQuery = window.matchMedia("(max-width: 767px)");
   mediaQuery.addEventListener("change", callback);
   return () => mediaQuery.removeEventListener("change", callback);
 }
 
 function getMobileSnapshot() {
-  return window.matchMedia("(max-width: 640px)").matches;
+  return window.matchMedia("(max-width: 767px)").matches;
 }
 
 function HeaderBar() {
@@ -113,7 +113,7 @@ function HeaderBar() {
                             key={link.href}
                             href={link.href}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="py-1.5 text-base transition-colors duration-150 hover:text-maroon"
+                            className="flex min-h-[44px] items-center py-2.5 text-base transition-colors duration-150 hover:text-maroon touch-manipulation"
                           >
                             {link.name}
                           </Link>
@@ -124,7 +124,7 @@ function HeaderBar() {
                     <Link
                       href={linkGroup.links}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="py-1 text-lg font-serif font-bold text-maroon flex transition-colors duration-150 hover:text-maroon-light"
+                      className="flex min-h-[44px] items-center py-2.5 text-lg font-serif font-bold text-maroon transition-colors duration-150 hover:text-maroon-light touch-manipulation"
                     >
                       {linkGroup.title}
                     </Link>

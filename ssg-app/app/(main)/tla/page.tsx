@@ -56,10 +56,10 @@ export default async function TlaPage() {
   const journey2027 = TLA_JOURNEY.filter((item) => item.year === "2027");
 
   return (
-    <div className="w-full h-fit flex flex-col gap-16 md:gap-24 pb-20 md:pb-28">
+    <div className="w-full h-fit flex flex-col gap-12 sm:gap-16 md:gap-24 pb-16 md:pb-28">
       {/* 1. Full-Bleed Architectural Masthead */}
       <header className="w-full bg-maroon_gradient text-light-neutral">
-        <div className="w-full max-w-[1320px] mx-auto px-4 md:px-10 lg:px-16 py-10 sm:py-14 md:py-16 flex flex-col gap-6">
+        <div className="w-full max-w-[1320px] mx-auto px-4 md:px-10 lg:px-16 py-8 sm:py-14 md:py-16 flex flex-col gap-6">
           <Link
             href="/"
             className="inline-flex w-fit items-center gap-2 text-xs sm:text-sm font-medium text-light-neutral/80 transition-colors hover:text-gold-light"
@@ -110,7 +110,7 @@ export default async function TlaPage() {
             </a>
             <Link
               href={`/government/commissions/executive/${CIA_COMMISSION_ID}`}
-              className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-light-neutral/85 transition-colors hover:text-gold-light"
+              className="inline-flex min-h-[44px] w-full sm:w-fit items-center justify-center sm:justify-start gap-1.5 px-2 py-2 text-sm font-medium text-light-neutral/85 transition-colors hover:text-gold-light touch-manipulation"
             >
               <span>CIA Commission</span>
               <ArrowRight size={14} />
@@ -156,7 +156,7 @@ export default async function TlaPage() {
       {/* 3. Official Season 14 Brochure — Interactive Magazine Spread Reader */}
       <section
         id="brochure"
-        className="scroll-mt-28 w-full max-w-[1320px] mx-auto px-4 md:px-10 lg:px-16 flex flex-col gap-6 border-t border-dark-neutral/15 pt-12"
+        className="scroll-mt-20 md:scroll-mt-28 w-full max-w-[1320px] mx-auto px-4 md:px-10 lg:px-16 flex flex-col gap-6 border-t border-dark-neutral/15 pt-10 sm:pt-12"
       >
         <div className="flex flex-col gap-1.5 max-w-[720px] min-w-0">
           <span className="text-xs font-semibold uppercase tracking-widest text-maroon">
@@ -239,11 +239,11 @@ export default async function TlaPage() {
             </p>
           </div>
 
-          <div className="border-t border-light-neutral/20 pt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-light-neutral/20">
+          <div className="border-t border-light-neutral/20 pt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-0 divide-y divide-light-neutral/15 sm:divide-y-0 lg:divide-x lg:divide-light-neutral/20">
             {TLA_THEME.fieldsOfFocus.map((field, idx) => (
               <div
                 key={field.title}
-                className="flex flex-col gap-2.5 lg:px-6 lg:first:pl-0 lg:last:pr-0 min-w-0"
+                className="flex flex-col gap-2.5 pt-6 first:pt-0 sm:pt-0 lg:px-6 lg:first:pl-0 lg:last:pr-0 min-w-0"
               >
                 <span className="font-serif text-sm font-bold text-gold-light">
                   {romanNumerals[idx]}.
@@ -293,7 +293,7 @@ export default async function TlaPage() {
                 </span>
               </div>
 
-              <ol className="lg:col-span-9 border-l border-maroon/25 pl-5 sm:pl-8 divide-y divide-dark-neutral/10">
+              <ol className="lg:col-span-9 ml-1.5 sm:ml-0 border-l border-maroon/25 pl-5 sm:pl-8 divide-y divide-dark-neutral/10">
                 {chapter.items.map((item, idx) => (
                   <li
                     key={`${item.date}-${item.title}`}
@@ -379,7 +379,7 @@ export default async function TlaPage() {
               <span className="text-xs font-semibold uppercase tracking-wider text-dark-neutral/60">
                 Facebook Page
               </span>
-              <span className="font-serif text-base font-bold text-dark-neutral">
+              <span className="font-serif text-base font-bold text-dark-neutral break-all sm:break-words">
                 /TechnologianLeadersAcademy
               </span>
             </div>
