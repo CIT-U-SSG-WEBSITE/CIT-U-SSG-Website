@@ -6,12 +6,18 @@ import { CTC_EMAIL } from "@/lib/ctc";
 
 interface CopyEmailButtonProps {
   className?: string;
+  email?: string;
+  label?: string;
 }
 
 /**
- * One-tap clipboard copy button for the CTC email address (useful when page text selection is disabled).
+ * One-tap clipboard copy button for an email address (useful when page text selection is disabled).
  */
-export default function CopyEmailButton({ className = "" }: CopyEmailButtonProps) {
+export default function CopyEmailButton({
+  className = "",
+  email = CTC_EMAIL,
+  label = "Copy email",
+}: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
 
@@ -25,7 +31,7 @@ export default function CopyEmailButton({ className = "" }: CopyEmailButtonProps
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(CTC_EMAIL);
+      await navigator.clipboard.writeText(email);
       setCopied(true);
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
@@ -40,11 +46,11 @@ export default function CopyEmailButton({ className = "" }: CopyEmailButtonProps
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={`Copy ${CTC_EMAIL}`}
+      aria-label={`Copy ${email}`}
       className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dark-neutral/15 bg-background px-3.5 py-2 text-sm font-medium text-dark-neutral transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-maroon/40 hover:text-maroon active:scale-[0.97] ${className}`}
     >
       {copied ? <Check size={15} className="text-maroon" /> : <Copy size={15} />}
-      <span>{copied ? "Copied!" : "Copy email"}</span>
+      <span>{copied ? "Copied!" : label}</span>
     </button>
   );
 }

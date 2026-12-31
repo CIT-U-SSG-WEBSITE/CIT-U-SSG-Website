@@ -4,6 +4,7 @@ import PresidentialMessage from "@/components/Home/PresidentialMessage";
 import ReadConstitution from "@/components/Home/ReadConstitution";
 import HeroSection from "@/components/Home/HeroSection";
 import TechnologianConcerns from "@/components/Home/TechnologianConcerns";
+import TechnologianLeadersAcademy from "@/components/Home/TechnologianLeadersAcademy";
 import { fetchExecomOfficers } from "@/backend/controllers/officerController";
 import { OfficerModel } from "@/backend/models/officerModel";
 
@@ -24,6 +25,7 @@ export default async function Home() {
       <PresidentialMessage />
       <MeetTheAdministration officers={execomOfficers} />
       <BranchesOfGovernment />
+      <TechnologianLeadersAcademy />
       <ReadConstitution />
       <TechnologianConcerns />
     </div>

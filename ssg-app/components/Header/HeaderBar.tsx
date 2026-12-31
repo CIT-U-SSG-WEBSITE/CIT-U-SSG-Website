@@ -49,6 +49,10 @@ const headerLinks : linkGroup[] = [
     links: "/government/officers"
   },
   {
+    title: "TLA",
+    links: "/tla"
+  },
+  {
     title: "Concerns",
     links: "/concerns"
   },

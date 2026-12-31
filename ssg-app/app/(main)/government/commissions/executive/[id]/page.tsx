@@ -1,12 +1,15 @@
 import React from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FileText } from 'lucide-react';
+import { ArrowRight, FileText, Sparkles } from 'lucide-react';
 import {fetchCommissionById} from "@/backend/controllers/commissionController";
 import {fetchOfficersByCommissionId} from "@/backend/controllers/officerController";
 import MeetTheTeam from "@/components/Government/MeetTheTeam";
 import BackButton from "@/components/ui/BackButton";
+import { Button } from "@/components/ui/Button";
 import {CommissionModel} from "@/backend/models/commissionModel";
 import {OfficerModel} from "@/backend/models/officerModel";
+import { CIA_COMMISSION_ID, TLA_ACADEMIC_YEAR, TLA_SEASON, TLA_SLOGAN } from "@/lib/tla";
 
 export const revalidate = 300;
 
@@ -48,6 +51,29 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </div>
         <p>{commission.full_description}</p>
       </div>
+
+      {(commission.id === CIA_COMMISSION_ID || commission.initials === "CIA") && (
+        <div className="rounded-3xl border border-maroon/20 bg-near-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+          <div className="flex flex-col gap-2 min-w-0">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-maroon/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-maroon">
+              <Sparkles size={13} />
+              Flagship Program · {TLA_SEASON} ({TLA_ACADEMIC_YEAR})
+            </span>
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-dark-neutral">
+              Technologian Leaders Academy (TLA)
+            </h2>
+            <p className="text-sm sm:text-base text-dark-neutral/80">
+              {TLA_SLOGAN} Explore Season 14’s Sustainable Solutions theme, 6 core modules, timeline, and leadership team.
+            </p>
+          </div>
+          <Link href="/tla" className="w-fit shrink-0">
+            <Button className="gap-2">
+              <span>Explore TLA</span>
+              <ArrowRight size={16} />
+            </Button>
+          </Link>
+        </div>
+      )}
 
       <MeetTheTeam
         officers={officers}

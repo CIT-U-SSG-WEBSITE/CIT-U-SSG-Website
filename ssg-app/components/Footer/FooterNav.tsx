@@ -22,6 +22,7 @@ const footerLinks : linkGroup[] = [
       { name: "Resolutions",        href: "/actions/resolutions" },
       { name: "Executive orders",   href: "/actions/eo" },
       { name: "Projects",           href: "/actions/projects" },
+      { name: "Technologian Leaders Academy", href: "/tla" },
       { name: "Technologian Concerns", href: "/concerns" },
     ]
   },
