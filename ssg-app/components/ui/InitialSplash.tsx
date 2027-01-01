@@ -20,8 +20,8 @@ function getSplashSeenSnapshot(): boolean {
 }
 
 /**
- * Institutional opening curtain shown once per browser session on initial site arrival.
- * Lifts smoothly upward like an editorial cover once assets and the ~0.7s beat complete.
+ * Institutional opening splash shown once per browser session on initial site arrival.
+ * Displays the matte maroon crest & editorial lockup, then smoothly zooms the crest forward to reveal the site.
  */
 export default function InitialSplash() {
   const alreadySeen = useSyncExternalStore(
@@ -82,7 +82,7 @@ export default function InitialSplash() {
     let sequenceStarted = false;
     const timers: number[] = [];
 
-    const startLift = () => {
+    const startZoomOutro = () => {
       if (sequenceStarted || !minElapsed || !docReady) return;
       sequenceStarted = true;
       markSeen();
@@ -91,13 +91,13 @@ export default function InitialSplash() {
       timers.push(
         window.setTimeout(() => {
           setPhase("done");
-        }, 500)
+        }, 620)
       );
     };
 
     const handleLoad = () => {
       docReady = true;
-      startLift();
+      startZoomOutro();
     };
 
     if (!docReady) {
@@ -107,8 +107,8 @@ export default function InitialSplash() {
     timers.push(
       window.setTimeout(() => {
         minElapsed = true;
-        startLift();
-      }, 700)
+        startZoomOutro();
+      }, 740)
     );
 
     // Safety cap so slow external resources never block site entry
@@ -116,7 +116,7 @@ export default function InitialSplash() {
       window.setTimeout(() => {
         minElapsed = true;
         docReady = true;
-        startLift();
+        startZoomOutro();
       }, 1600)
     );
 
@@ -135,8 +135,8 @@ export default function InitialSplash() {
       aria-hidden={phase === "exiting"}
       className={
         phase === "exiting"
-          ? "fixed inset-0 z-[100] overflow-hidden pointer-events-none will-change-transform animate-curtain-lift"
-          : "fixed inset-0 z-[100] overflow-hidden will-change-transform"
+          ? "fixed inset-0 z-[100] overflow-hidden pointer-events-none will-change-[opacity] animate-backdrop-reveal"
+          : "fixed inset-0 z-[100] overflow-hidden will-change-[opacity] opacity-100"
       }
     >
       <LoadingScreen variant="splash" phase={phase} />

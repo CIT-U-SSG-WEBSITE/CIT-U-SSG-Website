@@ -271,12 +271,30 @@
   }
 }
 
-@keyframes ssg-curtain-lift {
-  0% {
-    transform: translate3d(0, 0, 0);
+@keyframes ssg-logo-zoom-scale {
+  from {
+    transform: scale3d(1, 1, 1);
   }
-  100% {
-    transform: translate3d(0, -100%, 0);
+  to {
+    transform: scale3d(6.5, 6.5, 1);
+  }
+}
+
+@keyframes ssg-logo-zoom-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ssg-backdrop-reveal {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 
@@ -310,8 +328,14 @@
   animation: ssg-hairline-glide 1.35s var(--ease-in-out) infinite;
 }
 
-.animate-curtain-lift {
-  animation: ssg-curtain-lift 480ms var(--ease-in-out) forwards;
+.animate-logo-zoom-forward {
+  animation:
+    ssg-logo-zoom-scale 580ms cubic-bezier(0.55, 0, 0.85, 0.35) forwards,
+    ssg-logo-zoom-fade 360ms cubic-bezier(0.25, 0.1, 0.25, 1) 200ms forwards;
+}
+
+.animate-backdrop-reveal {
+  animation: ssg-backdrop-reveal 440ms cubic-bezier(0.25, 0.1, 0.25, 1) 160ms forwards;
 }
 
 .ssg-card-hover {
@@ -369,7 +393,8 @@
     opacity: 0.45;
   }
 
-  .animate-curtain-lift {
+  .animate-logo-zoom-forward,
+  .animate-backdrop-reveal {
     animation: ssg-fade-out 200ms ease-out forwards;
   }
 
